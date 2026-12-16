@@ -6,8 +6,8 @@ import {
 import { gsap, ScrollTrigger } from '../../motion/gsap';
 import { buildShapes } from './shapes';
 
-// One fixed WebGL canvas behind the whole page: a cloud of orange points (an "embedding
-// space") that morphs into a new shape as each section reaches the reader:
+// A small WebGL badge fixed in the top-right corner, like a living logo: a cloud of orange
+// points (an "embedding space") that morphs into a new shape as each section reaches the reader:
 //   home: sphere → ai-focus: 3 clusters → skills: double helix → projects: galaxy → contact: portal ring.
 // The morph follows the scroll position; idle drift and pointer tilt keep it alive.
 
@@ -95,7 +95,7 @@ export default function ParticleField() {
   useEffect(() => {
     const canvas = canvasRef.current;
     const small = window.innerWidth < 768 || !window.matchMedia('(pointer: fine)').matches;
-    const count = small ? 2600 : 6500;
+    const count = small ? 1400 : 2200;
 
     let renderer;
     try {
@@ -103,13 +103,13 @@ export default function ParticleField() {
     } catch {
       return undefined; // No WebGL: the page simply stays as it was.
     }
-    const pixelRatio = Math.min(window.devicePixelRatio, 1.5);
+    const pixelRatio = Math.min(window.devicePixelRatio, 2);
     renderer.setPixelRatio(pixelRatio);
     renderer.setClearColor(0x000000, 0);
 
     const scene = new Scene();
     const camera = new PerspectiveCamera(45, 1, 0.1, 50);
-    camera.position.set(0, 0, 10);
+    camera.position.set(0, 0, 12.5);
 
     const shapes = buildShapes(count);
     const rand = new Float32Array(count);
@@ -123,7 +123,7 @@ export default function ParticleField() {
     const uniforms = {
       uMorph: { value: 0 },
       uTime: { value: 0 },
-      uSize: { value: small ? 55 : 60 },
+      uSize: { value: small ? 34 : 40 },
       uPixelRatio: { value: pixelRatio },
       uOpacity: { value: 1 },
     };
@@ -159,13 +159,9 @@ export default function ParticleField() {
     };
 
     const resize = () => {
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      renderer.setSize(w, h, false);
-      camera.aspect = w / h;
+      renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+      camera.aspect = canvas.clientWidth / canvas.clientHeight || 1;
       camera.updateProjectionMatrix();
-      // Narrow screens: shrink the cloud so the clusters and galaxy still fit.
-      points.scale.setScalar(Math.min(1, Math.max(0.5, camera.aspect / 1.5)));
       measure();
     };
     resize();
@@ -193,8 +189,6 @@ export default function ParticleField() {
 
       uniforms.uMorph.value = morph;
       uniforms.uTime.value = time;
-      // Brighter in the hero and at the contact portal, softer behind reading-heavy sections.
-      uniforms.uOpacity.value = morph < 1 ? 1 - 0.5 * morph : morph > 3 ? 0.5 + 0.4 * (morph - 3) : 0.5;
 
       points.rotation.y = time * 0.06 + window.scrollY * 0.00025 + tiltY;
       points.rotation.x = tiltX;
@@ -222,7 +216,7 @@ export default function ParticleField() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="fixed inset-0 w-screen h-screen -z-10 pointer-events-none"
+      className="fixed z-40 top-24 right-3 w-24 h-24 md:top-28 md:right-6 md:w-40 md:h-40 rounded-full bg-jcrea-gray/50 backdrop-blur-md border border-white/10 shadow-[0_0_40px_rgba(255,107,0,0.15)] pointer-events-none"
       style={{ opacity: 0, transition: 'opacity 1.2s ease' }}
     />
   );

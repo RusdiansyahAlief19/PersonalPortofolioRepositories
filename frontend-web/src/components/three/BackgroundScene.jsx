@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { prefersReducedMotion } from '../../motion/gsap';
 
-// three.js is only downloaded after the page has loaded and gone idle, so it never delays
+// The corner particle badge. three.js is only downloaded after the page has loaded and gone idle, so it never delays
 // the first paint. Skipped entirely for reduced motion or when WebGL is unavailable.
 const ParticleField = lazy(() => import('./ParticleField'));
 

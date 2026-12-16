@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { gsap, ScrollTrigger, useGSAP } from './motion/gsap';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
-import { aiFocus, projects, experiences, education, achievements, activities } from './data';
+import { aiFocus, experiences, education, achievements, activities } from './data';
 import { useSmoothScroll, scrollToElement } from './motion/useSmoothScroll';
 import { useHeroNameReveal } from './motion/useHeroNameReveal';
 import { useFinePointer } from './motion/useFinePointer';
@@ -11,6 +11,7 @@ import MobileMenu from './components/MobileMenu';
 import ScrollProgress from './components/ScrollProgress';
 import BackgroundScene from './components/three/BackgroundScene';
 import SkillsGrid from './components/SkillsGrid';
+import ProjectsSection from './components/ProjectsSection';
 import RagDiagram from './components/ai/RagDiagram';
 import HandLandmarks from './components/ai/HandLandmarks';
 import ExperimentLog from './components/ai/ExperimentLog';
@@ -296,77 +297,7 @@ function App() {
       </section>
 
       {/* FEATURED PROJECTS */}
-      <section id="projects" className="py-24 px-4 max-w-6xl mx-auto">
-        <div className="text-center mb-16" data-aos="fade-up">
-            <h3 className="text-3xl md:text-5xl font-bold mb-4">Featured <span className="text-jcrea-orange">Projects</span></h3>
-            <p className="text-gray-400">RAG systems, research reproduction, computer vision, and web platforms.</p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {projects.length > 0 ? projects.map((item, index) => (
-                <div key={index} id={item.id} className="scroll-mt-28 bg-jcrea-gray/40 backdrop-blur-sm rounded-3xl overflow-hidden border border-white/5 hover:border-jcrea-orange/50 transition-all duration-500 group shadow-xl flex flex-col"
-                    data-aos="fade-up" data-aos-delay={(index + 1) * 100}>
-                    <div className="h-56 bg-black overflow-hidden relative">
-                        <img 
-                            src={item.image_path || 'https://via.placeholder.com/600x400?text=No+Image'}
-                            onError={(e) => {
-                                e.target.onerror = null;
-                                e.target.src = 'https://via.placeholder.com/600x400/1e1e1e/ff6b00?text=' + encodeURIComponent(item.title);
-                            }}
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90" 
-                            alt={item.title} 
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-jcrea-dark via-transparent to-transparent opacity-70"></div>
-                    </div>
-                    
-                    <div className="p-7 flex-1 flex flex-col">
-                        {item.ai_label && (
-                            <span className="font-mono text-xs text-gray-400 mb-1">{item.ai_label}</span>
-                        )}
-                        <span className="text-xs font-semibold text-jcrea-orange uppercase tracking-wider mb-1">
-                            {item.category}
-                        </span>
-                        <h3 className="text-xl font-extrabold mb-3 text-white group-hover:text-jcrea-orange transition-colors">
-                            {item.title}
-                        </h3>
-                        <p className="text-gray-300 text-sm leading-relaxed mb-5 flex-1">
-                            {item.description}
-                        </p>
-                        
-                        {item.tech_stack && (
-                            <div className="flex flex-wrap gap-2 mb-6">
-                                {item.tech_stack.split(',').map((tech, techIndex) => (
-                                    <span key={techIndex} className="skill-tag">{tech.trim()}</span>
-                                ))}
-                            </div>
-                        )}
-
-                        {(item.link || item.github_link) && (
-                        <div className="flex items-center gap-3 mt-auto pt-4 border-t border-white/10">
-                            {item.link && item.link !== '#' && (
-                                <a href={item.link} target="_blank" rel="noreferrer" className="flex-1 bg-jcrea-orange/20 hover:bg-jcrea-orange text-jcrea-orange hover:text-white border border-jcrea-orange/50 text-center py-2 rounded-xl text-sm font-bold transition-all duration-300">
-                                    Live Demo
-                                </a>
-                            )}
-                            {item.github_link && (
-                            <a
-                                href={item.github_link}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="flex-1 bg-jcrea-gray hover:bg-white hover:text-black border border-white/20 text-center py-2 rounded-xl text-sm font-bold transition-all duration-300"
-                            >
-                                GitHub Repo
-                            </a>
-                            )}
-                        </div>
-                        )}
-                    </div>
-                </div>
-            )) : (
-                <div className="col-span-full text-center text-gray-500">No projects added yet.</div>
-            )}
-        </div>
-      </section>
+      <ProjectsSection />
 
       {/* COMPETITIONS & ORGANIZATIONS */}
       <section id="achievements" className="py-24 px-4 max-w-6xl mx-auto">

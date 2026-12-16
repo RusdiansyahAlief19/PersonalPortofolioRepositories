@@ -34,3 +34,10 @@
   border-color: rgb(255 107 0 / 0.9);
   box-shadow: 0 0 0 1px rgb(255 107 0 / 0.5), 0 0 30px rgb(255 107 0 / 0.15);
 }
+
+/* 3D boxes (src/motion/useBoxes3D.js) get a new transform and opacity every frame;
+   a CSS transition on those would make them lag behind the scroll. Keep the colour,
+   border, shadow and hover-lift transitions. */
+[data-box3d] {
+  transition-property: color, background-color, border-color, box-shadow, translate !important;
+}

@@ -2,19 +2,22 @@ import { useEffect, useRef } from 'react';
 import { gsap, ScrollTrigger, useGSAP } from './motion/gsap';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
-import { aiFocus, projects, experiences, education, achievements, activities } from './data';
+import { aiFocus, experiences, education, achievements, activities } from './data';
 import { useSmoothScroll, scrollToElement } from './motion/useSmoothScroll';
 import { useHeroNameReveal } from './motion/useHeroNameReveal';
 import { useFinePointer } from './motion/useFinePointer';
 import Magnet from './components/Magnet';
 import MobileMenu from './components/MobileMenu';
 import ScrollProgress from './components/ScrollProgress';
+import BackgroundScene from './components/three/BackgroundScene';
 import SkillsGrid from './components/SkillsGrid';
+import ProjectsSection from './components/ProjectsSection';
 import RagDiagram from './components/ai/RagDiagram';
 import HandLandmarks from './components/ai/HandLandmarks';
 import ExperimentLog from './components/ai/ExperimentLog';
 import { useActiveSection } from './motion/useActiveSection';
 import { useNavPill } from './motion/useNavPill';
+import { useBoxes3D } from './motion/useBoxes3D';
 
 // Small explanatory visual shown at the top of an AI Focus card (key = aiFocus[].visual).
 const aiVisuals = { rag: RagDiagram, log: ExperimentLog, hand: HandLandmarks };
@@ -73,7 +76,7 @@ function Timeline({ items }) {
     <div ref={rootRef} className="relative">
     <div className="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-jcrea-orange/50 before:to-transparent">
         {items.map((item, index) => (
-            <div key={index} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active" data-aos="fade-up">
+            <div key={index} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active" data-box3d>
                 <div className="flex items-center justify-center w-10 h-10 rounded-full border-4 border-jcrea-dark bg-jcrea-orange text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
                     <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clipRule="evenodd"></path></svg>
                 </div>
@@ -97,6 +100,7 @@ function App() {
   const finePointer = useFinePointer();
 
   useSmoothScroll();
+  useBoxes3D();
   useHeroNameReveal(heroNameRef);
   const activeSection = useActiveSection(
     navLinks.map((link) => link.href.slice(1)),
@@ -139,6 +143,7 @@ function App() {
 
   return (
     <>
+      <BackgroundScene />
       <ScrollProgress />
 
       {/* NAVBAR */}
@@ -209,7 +214,7 @@ function App() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {aiFocus.map((item, idx) => (
                 <div key={idx} className="bg-jcrea-gray/40 backdrop-blur-sm rounded-3xl p-6 md:p-8 border border-white/5 hover:border-jcrea-orange/50 transition-colors shadow-xl flex flex-col"
-                    data-aos="fade-up" data-aos-delay={(idx + 1) * 100}>
+                    data-box3d>
                     {aiVisuals[item.visual] && (() => {
                         const Visual = aiVisuals[item.visual];
                         return (
@@ -249,7 +254,7 @@ function App() {
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
-            <div className="md:col-span-7 bg-jcrea-gray/40 backdrop-blur-sm rounded-3xl p-8 md:p-10 border border-white/5 shadow-xl text-gray-300 leading-relaxed text-lg" data-aos="fade-right" data-aos-delay="100">
+            <div className="md:col-span-7 bg-jcrea-gray/40 backdrop-blur-sm rounded-3xl p-8 md:p-10 border border-white/5 shadow-xl text-gray-300 leading-relaxed text-lg" data-box3d>
                 <p className="mb-6">
                     I'm a <strong className="text-white">dynamic learner</strong> with a passion for continuous learning and exploring the latest technological developments.
                 </p>
@@ -258,22 +263,22 @@ function App() {
                 </p>
             </div>
             
-            <div className="md:col-span-5 space-y-6" data-aos="fade-left" data-aos-delay="300">
-                <div className="bg-gradient-to-br from-jcrea-gray/60 to-jcrea-dark p-6 rounded-3xl border border-white/10 shadow-lg relative overflow-hidden group hover:border-jcrea-orange/50 transition-colors">
+            <div className="md:col-span-5 space-y-6">
+                <div className="bg-gradient-to-br from-jcrea-gray/60 to-jcrea-dark p-6 rounded-3xl border border-white/10 shadow-lg relative overflow-hidden group hover:border-jcrea-orange/50 transition-colors" data-box3d>
                     <div className="absolute top-0 right-0 w-24 h-24 bg-jcrea-orange/10 rounded-bl-full -mr-4 -mt-4 transition-transform duration-500 group-hover:scale-[2]"></div>
                     <h4 className="text-jcrea-orange font-bold text-xl mb-1 relative z-10">Education</h4>
                     <p className="text-white font-medium text-lg relative z-10">Universitas Brawijaya</p>
                     <p className="text-gray-400 text-sm relative z-10">Bachelor's in Informatics Engineering (S1) • August 2024 – Present</p>
                 </div>
 
-                <div className="bg-gradient-to-br from-jcrea-gray/60 to-jcrea-dark p-6 rounded-3xl border border-white/10 shadow-lg relative overflow-hidden group hover:border-jcrea-orange/50 transition-colors">
+                <div className="bg-gradient-to-br from-jcrea-gray/60 to-jcrea-dark p-6 rounded-3xl border border-white/10 shadow-lg relative overflow-hidden group hover:border-jcrea-orange/50 transition-colors" data-box3d>
                     <div className="absolute top-0 right-0 w-24 h-24 bg-jcrea-orange/10 rounded-bl-full -mr-4 -mt-4 transition-transform duration-500 group-hover:scale-[2]"></div>
                     <h4 className="text-jcrea-orange font-bold text-xl mb-1 relative z-10">Research Focus</h4>
                     <p className="text-white font-medium text-lg relative z-10">NLP &amp; Sequential Recommendation</p>
                     <p className="text-gray-400 text-sm relative z-10">Research Intern, Intelligent System Laboratory</p>
                 </div>
 
-                <div className="bg-gradient-to-br from-jcrea-gray/60 to-jcrea-dark p-6 rounded-3xl border border-white/10 shadow-lg relative overflow-hidden group hover:border-jcrea-orange/50 transition-colors">
+                <div className="bg-gradient-to-br from-jcrea-gray/60 to-jcrea-dark p-6 rounded-3xl border border-white/10 shadow-lg relative overflow-hidden group hover:border-jcrea-orange/50 transition-colors" data-box3d>
                     <div className="absolute top-0 right-0 w-24 h-24 bg-jcrea-orange/10 rounded-bl-full -mr-4 -mt-4 transition-transform duration-500 group-hover:scale-[2]"></div>
                     <h4 className="text-jcrea-orange font-bold text-xl mb-1 relative z-10">Experience</h4>
                     <p className="text-white font-medium text-lg relative z-10">PT. Finnet Indonesia &amp; SAB Tour &amp; Travel</p>
@@ -294,77 +299,7 @@ function App() {
       </section>
 
       {/* FEATURED PROJECTS */}
-      <section id="projects" className="py-24 px-4 max-w-6xl mx-auto">
-        <div className="text-center mb-16" data-aos="fade-up">
-            <h3 className="text-3xl md:text-5xl font-bold mb-4">Featured <span className="text-jcrea-orange">Projects</span></h3>
-            <p className="text-gray-400">RAG systems, research reproduction, computer vision, and web platforms.</p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {projects.length > 0 ? projects.map((item, index) => (
-                <div key={index} id={item.id} className="scroll-mt-28 bg-jcrea-gray/40 backdrop-blur-sm rounded-3xl overflow-hidden border border-white/5 hover:border-jcrea-orange/50 transition-all duration-500 group shadow-xl flex flex-col"
-                    data-aos="fade-up" data-aos-delay={(index + 1) * 100}>
-                    <div className="h-56 bg-black overflow-hidden relative">
-                        <img 
-                            src={item.image_path || 'https://via.placeholder.com/600x400?text=No+Image'}
-                            onError={(e) => {
-                                e.target.onerror = null;
-                                e.target.src = 'https://via.placeholder.com/600x400/1e1e1e/ff6b00?text=' + encodeURIComponent(item.title);
-                            }}
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90" 
-                            alt={item.title} 
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-jcrea-dark via-transparent to-transparent opacity-70"></div>
-                    </div>
-                    
-                    <div className="p-7 flex-1 flex flex-col">
-                        {item.ai_label && (
-                            <span className="font-mono text-xs text-gray-400 mb-1">{item.ai_label}</span>
-                        )}
-                        <span className="text-xs font-semibold text-jcrea-orange uppercase tracking-wider mb-1">
-                            {item.category}
-                        </span>
-                        <h3 className="text-xl font-extrabold mb-3 text-white group-hover:text-jcrea-orange transition-colors">
-                            {item.title}
-                        </h3>
-                        <p className="text-gray-300 text-sm leading-relaxed mb-5 flex-1">
-                            {item.description}
-                        </p>
-                        
-                        {item.tech_stack && (
-                            <div className="flex flex-wrap gap-2 mb-6">
-                                {item.tech_stack.split(',').map((tech, techIndex) => (
-                                    <span key={techIndex} className="skill-tag">{tech.trim()}</span>
-                                ))}
-                            </div>
-                        )}
-
-                        {(item.link || item.github_link) && (
-                        <div className="flex items-center gap-3 mt-auto pt-4 border-t border-white/10">
-                            {item.link && item.link !== '#' && (
-                                <a href={item.link} target="_blank" rel="noreferrer" className="flex-1 bg-jcrea-orange/20 hover:bg-jcrea-orange text-jcrea-orange hover:text-white border border-jcrea-orange/50 text-center py-2 rounded-xl text-sm font-bold transition-all duration-300">
-                                    Live Demo
-                                </a>
-                            )}
-                            {item.github_link && (
-                            <a
-                                href={item.github_link}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="flex-1 bg-jcrea-gray hover:bg-white hover:text-black border border-white/20 text-center py-2 rounded-xl text-sm font-bold transition-all duration-300"
-                            >
-                                GitHub Repo
-                            </a>
-                            )}
-                        </div>
-                        )}
-                    </div>
-                </div>
-            )) : (
-                <div className="col-span-full text-center text-gray-500">No projects added yet.</div>
-            )}
-        </div>
-      </section>
+      <ProjectsSection />
 
       {/* COMPETITIONS & ORGANIZATIONS */}
       <section id="achievements" className="py-24 px-4 max-w-6xl mx-auto">
@@ -373,9 +308,9 @@ function App() {
             <p className="text-gray-400">Competitions and student organization roles.</p>
         </div>
 
-        <div className="max-w-4xl mx-auto" data-aos="zoom-in" data-aos-delay="100">
+        <div className="max-w-4xl mx-auto">
             {achievements.map((item, idx) => (
-                <div key={idx} className="bg-gradient-to-r from-jcrea-gray/70 via-jcrea-gray/40 to-jcrea-dark p-8 md:p-10 rounded-3xl border border-jcrea-orange/40 shadow-2xl relative overflow-hidden group">
+                <div key={idx} className="bg-gradient-to-r from-jcrea-gray/70 via-jcrea-gray/40 to-jcrea-dark p-8 md:p-10 rounded-3xl border border-jcrea-orange/40 shadow-2xl relative overflow-hidden group" data-box3d>
                     <div className="absolute top-0 right-0 w-48 h-48 bg-jcrea-orange/15 rounded-full blur-[60px] pointer-events-none group-hover:scale-125 transition-transform duration-700"></div>
                     
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
@@ -423,7 +358,7 @@ function App() {
 
         <div className="max-w-4xl mx-auto mt-8 grid grid-cols-1 lg:grid-cols-3 gap-6">
             {activities.map((item, idx) => (
-                <div key={idx} data-aos="fade-up" data-aos-delay={(idx + 1) * 100}>
+                <div key={idx} data-box3d>
                     <EntryCard item={item} className="h-full" />
                 </div>
             ))}
@@ -446,7 +381,7 @@ function App() {
 
       {/* CONTACT ME */}
       <section id="contact" className="py-24 px-4 max-w-6xl mx-auto">
-        <div className="bg-jcrea-gray/40 backdrop-blur-sm rounded-[3rem] p-8 md:p-16 border border-white/5 shadow-2xl relative overflow-hidden" data-aos="zoom-in">
+        <div className="bg-jcrea-gray/40 backdrop-blur-sm rounded-[3rem] p-8 md:p-16 border border-white/5 shadow-2xl relative overflow-hidden" data-box3d>
             <div className="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 bg-jcrea-orange/20 rounded-full blur-[80px] pointer-events-none"></div>
             
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 relative z-10">

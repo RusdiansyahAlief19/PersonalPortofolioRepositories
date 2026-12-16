@@ -124,6 +124,46 @@ export const projects = [
     github_link: 'https://github.com/RusdiansyahAlief19/BSARec_Reproduce'
   },
   {
+    id: 'project-dna-binding',
+    short: 'DNA-Binding Protein',
+    ai_label: 'AI / Bioinformatics',
+    title: 'DNA-Binding Protein Prediction – Hand-Crafted Features vs ESM-2 Embeddings',
+    category: 'Independent Research · Preprint (Zenodo DOI)',
+    description: 'Built a reproducible pipeline that predicts whether a protein binds DNA from its sequence alone. Showed that the widely used PDB186 test set leaks (78 of its 186 proteins also appear in PDB1075 training), then evaluated on a leakage-free 2024 benchmark (n = 13,452): ESM-2 protein language model embeddings raised MCC from 0.42 to 0.58, above the best published tool on the same split (Local-DPP, 0.449).',
+    tech_stack: 'Python, scikit-learn, ESM-2 (PyTorch), NumPy, pandas, Google Colab',
+    image_path: '/assets/images/projects/dna-roc-pr.png',
+    image_fit: 'contain',
+    link: 'https://doi.org/10.5281/zenodo.24719170',
+    link_label: 'Preprint (DOI)',
+    github_link: 'https://github.com/RusdiansyahAlief19/dna-binding-protein-prediction'
+  },
+  {
+    id: 'project-wrist-stress',
+    short: 'Wrist Stress Benchmark',
+    ai_label: 'AI / Research',
+    title: 'Wrist-Based Stress Detection – Foundation Model Embeddings vs Classic Features',
+    category: 'Independent Research · In Progress',
+    description: 'Tests whether frozen embeddings from open physiological foundation models beat classic HRV and EDA features for stress detection from a wrist sensor. The evaluation protocol was locked as a git tag before any run on real data; results use leave-one-subject-out evaluation on WESAD with subject-level confidence intervals and report the leakage gap against random splits. Cross-dataset tests and an on-device ONNX prototype are planned.',
+    tech_stack: 'Python, scikit-learn, PaPaGei (foundation model), WESAD, GitHub Actions',
+    image_path: null,
+    highlight: 'LOSO · WESAD · protocol locked before data',
+    link: null,
+    github_link: 'https://github.com/RusdiansyahAlief19/wrist-stress-foundation-benchmark'
+  },
+  {
+    id: 'project-slm-rag',
+    short: 'SLM Fine-Tuning for RAG',
+    ai_label: 'AI / RAG',
+    title: 'Fine-Tuning a Small Language Model for an Academic RAG Assistant',
+    category: 'Research Methodology Mini Project · FILKOM UB',
+    description: 'Studies how domain fine-tuning affects factuality, faithfulness, and hallucination in a RAG system for FILKOM UB academic information. Compares standard QA fine-tuning with RAFT on Qwen2.5-1.5B-Instruct using 4-bit QLoRA, with a multilingual-e5 retriever over FAISS and Qwen2.5-7B as dataset generator and LLM judge. Includes the research proposal and a pilot run in Google Colab.',
+    tech_stack: 'Python, Qwen2.5, QLoRA (PEFT), FAISS, multilingual-e5, Google Colab',
+    image_path: '/assets/images/projects/slm-rag-pilot.png',
+    image_fit: 'contain',
+    link: null,
+    github_link: 'https://github.com/RusdiansyahAlief19/finetuning-slm-rag-informasi-akademik'
+  },
+  {
     id: 'project-bisindo',
     short: 'BISINDO',
     ai_label: 'AI / Computer Vision',
@@ -134,6 +174,43 @@ export const projects = [
     image_path: '/assets/images/projects/bisindo.png',
     link: null,
     github_link: 'https://github.com/RusdiansyahAlief19/BISINDO-Sign-Language-Detection'
+  },
+  {
+    id: 'project-phagos',
+    short: 'PhagOS',
+    ai_label: 'AI / RAG · Security',
+    title: 'PhagOS – Virtual SOC Analyst with Hybrid RAG',
+    category: 'Cybersecurity · HOLOGY 9.0 (Universitas Brawijaya)',
+    description: 'A virtual SOC analyst for campuses, small businesses, and local agencies without a security team. Turns Suricata logs into per-host risk scores (percentile scoring against a historical baseline) and an attack timeline, and explains alerts in Indonesian through a RAG chatbot (FAISS + BM25 with RRF, Gemini) that cites MITRE ATT&CK. Log ingestion is signed with HMAC-SHA256 with replay protection, and the system stays advisory-only.',
+    tech_stack: 'Python, Suricata, FAISS, BM25, Google Gemini, MITRE ATT&CK',
+    image_path: '/assets/images/projects/phagos-threat-model.png',
+    image_fit: 'contain',
+    link: null,
+    github_link: 'https://github.com/RusdiansyahAlief19/PhagOS'
+  },
+  {
+    id: 'project-pulih',
+    short: 'PULIH',
+    title: 'PULIH – Official Eruption Information for Evacuees, Even Offline',
+    category: 'MAGMA API Hackathon 2026',
+    description: 'Keeps official volcano information reaching evacuees when the internet goes down. Pulls status and PVMBG recommendations as-is from the MAGMA Indonesia API and spreads them through a QR-linked posko page that works offline (PWA), a printable A4 posko sheet, an SMS bot for basic phones, and automatic alerts that highlight exactly which words of a recommendation changed.',
+    tech_stack: 'Python, FastAPI, PWA, SMS Gateway, Leaflet, pytest, Docker',
+    image_path: '/assets/images/projects/pulih-posko.png',
+    link: null,
+    github_link: 'https://github.com/RusdiansyahAlief19/pulih-hackathon'
+  },
+  {
+    id: 'project-karhutla',
+    short: 'Karhutla IDC',
+    ai_label: 'AI / Data Science',
+    title: 'Karhutla IDC – Sumatra Forest & Land Fire Risk Pipeline',
+    category: 'Data Science · Geospatial Forecasting',
+    description: 'A reproducible pipeline for forest and land fires in Sumatra from 2015 to 2026. Joins over 836 thousand VIIRS hotspots to 154 regencies, builds monthly and yearly panels, tests hypotheses on concentration and peatland, and forecasts one-to-three-month fire risk with gradient boosting and a Poisson GLM under ENSO scenarios for the team dashboard.',
+    tech_stack: 'Python, GeoPandas, LightGBM, scikit-learn, SHAP, pandas, pytest',
+    image_path: null,
+    highlight: '836K hotspots · 154 regencies · 2015–2026',
+    link: null,
+    github_link: 'https://github.com/RusdiansyahAlief19/Karhutla_IDC'
   },
   {
     id: 'project-scheduling',
@@ -155,7 +232,42 @@ export const projects = [
     tech_stack: 'Laravel, Alpine.js, Tailwind CSS, Railway',
     image_path: '/assets/images/projects/buddle-app.png',
     link: null,
-    github_link: 'https://github.com/RusdiansyahAlief19/smartStudyTimer'
+    github_link: 'https://github.com/RusdiansyahAlief19/smart-study-timer'
+  },
+  {
+    id: 'project-cosmos-ai',
+    short: 'COSMOS AI',
+    ai_label: 'AI / Local LLM',
+    title: 'COSMOS AI – 3D Universe Explorer with a Local AI Guide',
+    category: 'Interactive 3D Web App',
+    description: 'An interactive Three.js universe where you spawn and explore planets, stars, galaxies, nebulae, and black holes. A local Ollama model chats about space and can add objects to the scene, facts are grounded with NASA Exoplanet Archive data, and space images are generated for free through Pollinations.',
+    tech_stack: 'JavaScript, Three.js, Ollama, NASA Exoplanet Archive',
+    image_path: null,
+    highlight: 'Three.js · Ollama · NASA data',
+    link: null,
+    github_link: 'https://github.com/RusdiansyahAlief19/COSMOSAI'
+  },
+  {
+    id: 'project-tiny-haven',
+    short: 'Tiny Haven',
+    title: 'Tiny Haven – Cozy Miniature World Builder Game',
+    category: 'Game · Computer Graphics Course',
+    description: 'A relaxing diorama builder: place trees, stone walls, tents, campfires, and lanterns on a small night-time meadow. Has a free build mode and an adventure mode with three themed levels (forest, autumn, snow) that unlock new tools, plus a day-night cycle and weather. Built with Team Tulip.',
+    tech_stack: 'Godot 4, GDScript',
+    image_path: '/assets/images/projects/tiny-haven.png',
+    link: null,
+    github_link: 'https://github.com/RusdiansyahAlief19/tiny-haven'
+  },
+  {
+    id: 'project-desa-suru',
+    short: 'Desa Suru',
+    title: 'Desa Suru – Official Village Profile Website',
+    category: 'Community Service · Web',
+    description: 'Village profile website for Desa Suru, Doko District, Blitar Regency, built as our first community program for the village. Covers the village profile, local potential (agriculture, small businesses, and the Situs Suru heritage site), demographics, and contact pages.',
+    tech_stack: 'Next.js, Vercel',
+    image_path: '/assets/images/projects/desa-suru.png',
+    link: 'https://desa-suru.vercel.app',
+    github_link: 'https://github.com/RusdiansyahAlief19/DesaSuru'
   },
   {
     id: 'project-sab',

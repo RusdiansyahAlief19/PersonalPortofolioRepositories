@@ -33,21 +33,31 @@ function ProjectCard({ item, index, slide }) {
   return (
     <div id={item.id} className={outer} {...box3d}>
         <div className={slide ? 'w-[42%] shrink-0 bg-black overflow-hidden relative' : 'h-56 bg-black overflow-hidden relative'}>
-            <img
-                src={item.image_path || 'https://via.placeholder.com/600x400?text=No+Image'}
-                onError={(e) => {
-                    e.target.onerror = null;
-                    e.target.src = 'https://via.placeholder.com/600x400/1e1e1e/ff6b00?text=' + encodeURIComponent(item.title);
-                }}
-                data-parallax={slide ? '' : undefined}
-                className={`${slide
-                    ? 'absolute inset-0 w-full h-full opacity-90 will-change-transform'
-                    : 'w-full h-full group-hover:scale-105 transition-transform duration-700 opacity-90'} ${item.image_fit === 'contain' ? 'object-contain bg-white p-4' : 'object-cover'}`}
-                alt={item.title}
-            />
-            <div className={slide
-                ? 'absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-jcrea-dark/70'
-                : 'absolute inset-0 bg-gradient-to-t from-jcrea-dark via-transparent to-transparent opacity-70'}></div>
+            {item.image_path ? (
+                <img
+                    src={item.image_path}
+                    onError={(e) => {
+                        e.target.onerror = null;
+                        e.target.src = 'https://via.placeholder.com/600x400/1e1e1e/ff6b00?text=' + encodeURIComponent(item.title);
+                    }}
+                    data-parallax={slide ? '' : undefined}
+                    className={`${slide
+                        ? 'absolute inset-0 w-full h-full opacity-90 will-change-transform'
+                        : 'w-full h-full group-hover:scale-105 transition-transform duration-700 opacity-90'} ${item.image_fit === 'contain' ? 'object-contain bg-white p-4' : 'object-cover'}`}
+                    alt={item.title}
+                />
+            ) : (
+                // No real screenshot yet: show the project's key facts instead of a stock picture.
+                <div className={`${slide ? 'absolute inset-0' : 'w-full h-full'} flex flex-col justify-end p-6 bg-[radial-gradient(circle_at_30%_20%,rgba(255,107,0,0.25),transparent_60%)] bg-jcrea-gray`}>
+                    <span className="font-mono text-xs text-jcrea-orange mb-2">{item.ai_label || item.category}</span>
+                    <span className="font-mono text-lg md:text-xl font-bold text-white leading-snug">{item.highlight || item.short}</span>
+                </div>
+            )}
+            {item.image_path && (
+                <div className={slide
+                    ? 'absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-jcrea-dark/70'
+                    : 'absolute inset-0 bg-gradient-to-t from-jcrea-dark via-transparent to-transparent opacity-70'}></div>
+            )}
             {slide && (
                 <span className="absolute top-5 left-5 font-mono text-xs text-white/80 bg-black/40 backdrop-blur-sm rounded-full px-3 py-1">
                     {pad(index + 1)} / {pad(projects.length)}
@@ -81,7 +91,7 @@ function ProjectCard({ item, index, slide }) {
             <div className="flex items-center gap-3 mt-auto pt-4 border-t border-white/10">
                 {item.link && item.link !== '#' && (
                     <a href={item.link} target="_blank" rel="noreferrer" className="flex-1 bg-jcrea-orange/20 hover:bg-jcrea-orange text-jcrea-orange hover:text-white border border-jcrea-orange/50 text-center py-2 rounded-xl text-sm font-bold transition-all duration-300">
-                        Live Demo
+                        {item.link_label || 'Live Demo'}
                     </a>
                 )}
                 {item.github_link && (

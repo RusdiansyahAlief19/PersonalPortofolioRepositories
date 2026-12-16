@@ -216,7 +216,7 @@ export default function ParticleField() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="fixed z-40 top-20 left-2 w-20 h-20 md:top-24 md:w-28 md:h-28 xl:top-1 xl:left-3 pointer-events-none"
+      className="fixed z-40 top-20 left-4 w-16 h-16 md:top-24 md:left-6 md:w-24 md:h-24 xl:top-3 xl:left-7 pointer-events-none"
       style={{ opacity: 0, transition: 'opacity 1.2s ease' }}
     />
   );

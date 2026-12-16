@@ -6,7 +6,7 @@ import {
 import { gsap, ScrollTrigger } from '../../motion/gsap';
 import { buildShapes } from './shapes';
 
-// A small WebGL badge fixed in the top-right corner, like a living logo: a cloud of orange
+// A small WebGL mark fixed in the top-left corner, like a living logo: a cloud of orange
 // points (an "embedding space") that morphs into a new shape as each section reaches the reader:
 //   home: sphere → ai-focus: 3 clusters → skills: double helix → projects: galaxy → contact: portal ring.
 // The morph follows the scroll position; idle drift and pointer tilt keep it alive.
@@ -216,7 +216,7 @@ export default function ParticleField() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="fixed z-40 top-24 right-3 w-24 h-24 md:top-28 md:right-6 md:w-40 md:h-40 rounded-full bg-jcrea-gray/50 backdrop-blur-md border border-white/10 shadow-[0_0_40px_rgba(255,107,0,0.15)] pointer-events-none"
+      className="fixed z-40 top-20 left-2 w-20 h-20 md:top-24 md:w-28 md:h-28 xl:top-1 xl:left-3 pointer-events-none"
       style={{ opacity: 0, transition: 'opacity 1.2s ease' }}
     />
   );

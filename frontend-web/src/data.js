@@ -106,7 +106,7 @@ export const projects = [
     category: 'On-Premise Microservices',
     description: 'Designed a self-contained microservice architecture that runs fully locally and privately via Docker Compose, with no paid external APIs. A Laravel 11 frontend connects to an independent Golang backend service that handles price calculation and local LLM inference with Qwen 2.5-3B.',
     tech_stack: 'Laravel 11, Golang (langchaingo), ChromaDB, Ollama (qwen2.5:3b), Docker Compose, Tailwind CSS, Alpine.js',
-    image_path: '/assets/images/projects/local-rag.jpg',
+    image_path: '/assets/images/projects/local-rag-app.png',
     link: null,
     github_link: 'https://github.com/RusdiansyahAlief19/LocalRAG'
   },
@@ -118,7 +118,8 @@ export const projects = [
     category: 'Research · Intelligent System Laboratory',
     description: 'Reproduced the AAAI 2024 BSARec paper on the Amazon Beauty, LastFM, and MovieLens-1M datasets as part of research at the Intelligent System Laboratory. Performed a multi-seed audit (seeds 42, 43, 44), evaluated with HR@K and NDCG@K, and analyzed ablation studies on the hyperparameters α and c.',
     tech_stack: 'Python, PyTorch, Weights & Biases (W&B), SciPy, Google Colab (Tesla T4 GPU)',
-    image_path: '/assets/images/projects/bsarec.png',
+    image_path: '/assets/images/projects/bsarec-ablation.png',
+    image_fit: 'contain', // a results chart: show it whole instead of cropping it
     link: null,
     github_link: 'https://github.com/RusdiansyahAlief19/BSARec_Reproduce'
   },
@@ -152,7 +153,7 @@ export const projects = [
     category: 'Productivity Web App',
     description: 'Built a study-time management web app that supports the Pomodoro and Flowtime techniques, with focus progress visualization. Designed a responsive, interactive UI with Tailwind CSS and Alpine.js, and deployed the app independently on Railway.',
     tech_stack: 'Laravel, Alpine.js, Tailwind CSS, Railway',
-    image_path: '/assets/images/projects/study-timer.jpg',
+    image_path: '/assets/images/projects/buddle-app.png',
     link: null,
     github_link: 'https://github.com/RusdiansyahAlief19/smartStudyTimer'
   },

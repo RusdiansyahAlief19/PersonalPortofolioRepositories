@@ -40,9 +40,9 @@ function ProjectCard({ item, index, slide }) {
                     e.target.src = 'https://via.placeholder.com/600x400/1e1e1e/ff6b00?text=' + encodeURIComponent(item.title);
                 }}
                 data-parallax={slide ? '' : undefined}
-                className={slide
-                    ? 'absolute inset-0 w-full h-full object-cover opacity-90 will-change-transform'
-                    : 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90'}
+                className={`${slide
+                    ? 'absolute inset-0 w-full h-full opacity-90 will-change-transform'
+                    : 'w-full h-full group-hover:scale-105 transition-transform duration-700 opacity-90'} ${item.image_fit === 'contain' ? 'object-contain bg-white p-4' : 'object-cover'}`}
                 alt={item.title}
             />
             <div className={slide

@@ -9,6 +9,7 @@ import { useFinePointer } from './motion/useFinePointer';
 import Magnet from './components/Magnet';
 import MobileMenu from './components/MobileMenu';
 import ScrollProgress from './components/ScrollProgress';
+import BackgroundScene from './components/three/BackgroundScene';
 import SkillsGrid from './components/SkillsGrid';
 import RagDiagram from './components/ai/RagDiagram';
 import HandLandmarks from './components/ai/HandLandmarks';
@@ -139,6 +140,7 @@ function App() {
 
   return (
     <>
+      <BackgroundScene />
       <ScrollProgress />
 
       {/* NAVBAR */}

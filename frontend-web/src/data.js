@@ -213,17 +213,6 @@ export const projects = [
     github_link: 'https://github.com/RusdiansyahAlief19/Karhutla_IDC'
   },
   {
-    id: 'project-scheduling',
-    short: 'SchedulingApps',
-    title: 'SchedulingApps – Academic Management & Automated Sync Pipeline',
-    category: 'Academic Management Platform',
-    description: 'Built a serverless academic management platform that brings together class schedules, assignments, and personal agendas for Universitas Brawijaya students. Automated synchronization with the Google Classroom and Google Calendar APIs through GitHub Actions cron pipelines, and secured the database schema with Supabase Row-Level Security (RLS).',
-    tech_stack: 'TypeScript, Supabase (PostgreSQL, RLS), Google Cloud APIs, GitHub Actions (CI/CD)',
-    image_path: '/assets/images/projects/scheduling.png',
-    link: null,
-    github_link: 'https://github.com/RusdiansyahAlief19/SchedulingApps'
-  },
-  {
     id: 'project-buddle',
     short: 'Buddle',
     title: 'Buddle (smartStudyTimer) – Study Timer & Productivity App',

@@ -2,6 +2,7 @@ import { useEffect, useRef, useSyncExternalStore } from 'react';
 import AOS from 'aos';
 import { gsap, ScrollTrigger, useGSAP } from '../motion/gsap';
 import { setScrollTargetResolver } from '../motion/useSmoothScroll';
+import { BOXES3D_RESCAN } from '../motion/useBoxes3D';
 import { projects } from '../data';
 
 // Large screens with motion allowed get a pinned, horizontal 3D gallery: the section stops,
@@ -27,10 +28,10 @@ function ProjectCard({ item, index, slide }) {
   const outer = slide
     ? 'bg-jcrea-gray/70 backdrop-blur-md rounded-3xl overflow-hidden border border-white/10 hover:border-jcrea-orange/50 transition-colors duration-500 group shadow-2xl flex flex-row w-full min-h-[440px]'
     : 'scroll-mt-28 bg-jcrea-gray/40 backdrop-blur-sm rounded-3xl overflow-hidden border border-white/5 hover:border-jcrea-orange/50 transition-all duration-500 group shadow-xl flex flex-col';
-  const aos = slide ? {} : { 'data-aos': 'fade-up', 'data-aos-delay': (index + 1) * 100 };
+  const box3d = slide ? {} : { 'data-box3d': '' };
 
   return (
-    <div id={item.id} className={outer} {...aos}>
+    <div id={item.id} className={outer} {...box3d}>
         <div className={slide ? 'w-[42%] shrink-0 bg-black overflow-hidden relative' : 'h-56 bg-black overflow-hidden relative'}>
             <img
                 src={item.image_path || 'https://via.placeholder.com/600x400?text=No+Image'}
@@ -255,13 +256,14 @@ export default function ProjectsSection() {
   const gallery = useMediaQuery(GALLERY_QUERY) && projects.length > 0;
   const firstRender = useRef(true);
 
-  // Switching layouts adds or removes data-aos cards; let AOS pick them up again.
+  // Switching layouts swaps the cards: let AOS (heading) and the 3D boxes pick them up again.
   useEffect(() => {
     if (firstRender.current) {
       firstRender.current = false;
       return;
     }
     AOS.refreshHard();
+    window.dispatchEvent(new Event(BOXES3D_RESCAN));
     ScrollTrigger.refresh();
   }, [gallery]);
 

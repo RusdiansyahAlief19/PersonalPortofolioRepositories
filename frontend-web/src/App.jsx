@@ -17,6 +17,7 @@ import HandLandmarks from './components/ai/HandLandmarks';
 import ExperimentLog from './components/ai/ExperimentLog';
 import { useActiveSection } from './motion/useActiveSection';
 import { useNavPill } from './motion/useNavPill';
+import { useBoxes3D } from './motion/useBoxes3D';
 
 // Small explanatory visual shown at the top of an AI Focus card (key = aiFocus[].visual).
 const aiVisuals = { rag: RagDiagram, log: ExperimentLog, hand: HandLandmarks };
@@ -75,7 +76,7 @@ function Timeline({ items }) {
     <div ref={rootRef} className="relative">
     <div className="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-jcrea-orange/50 before:to-transparent">
         {items.map((item, index) => (
-            <div key={index} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active" data-aos="fade-up">
+            <div key={index} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active" data-box3d>
                 <div className="flex items-center justify-center w-10 h-10 rounded-full border-4 border-jcrea-dark bg-jcrea-orange text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
                     <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clipRule="evenodd"></path></svg>
                 </div>
@@ -99,6 +100,7 @@ function App() {
   const finePointer = useFinePointer();
 
   useSmoothScroll();
+  useBoxes3D();
   useHeroNameReveal(heroNameRef);
   const activeSection = useActiveSection(
     navLinks.map((link) => link.href.slice(1)),
@@ -212,7 +214,7 @@ function App() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {aiFocus.map((item, idx) => (
                 <div key={idx} className="bg-jcrea-gray/40 backdrop-blur-sm rounded-3xl p-6 md:p-8 border border-white/5 hover:border-jcrea-orange/50 transition-colors shadow-xl flex flex-col"
-                    data-aos="fade-up" data-aos-delay={(idx + 1) * 100}>
+                    data-box3d>
                     {aiVisuals[item.visual] && (() => {
                         const Visual = aiVisuals[item.visual];
                         return (
@@ -252,7 +254,7 @@ function App() {
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
-            <div className="md:col-span-7 bg-jcrea-gray/40 backdrop-blur-sm rounded-3xl p-8 md:p-10 border border-white/5 shadow-xl text-gray-300 leading-relaxed text-lg" data-aos="fade-right" data-aos-delay="100">
+            <div className="md:col-span-7 bg-jcrea-gray/40 backdrop-blur-sm rounded-3xl p-8 md:p-10 border border-white/5 shadow-xl text-gray-300 leading-relaxed text-lg" data-box3d>
                 <p className="mb-6">
                     I'm a <strong className="text-white">dynamic learner</strong> with a passion for continuous learning and exploring the latest technological developments.
                 </p>
@@ -261,22 +263,22 @@ function App() {
                 </p>
             </div>
             
-            <div className="md:col-span-5 space-y-6" data-aos="fade-left" data-aos-delay="300">
-                <div className="bg-gradient-to-br from-jcrea-gray/60 to-jcrea-dark p-6 rounded-3xl border border-white/10 shadow-lg relative overflow-hidden group hover:border-jcrea-orange/50 transition-colors">
+            <div className="md:col-span-5 space-y-6">
+                <div className="bg-gradient-to-br from-jcrea-gray/60 to-jcrea-dark p-6 rounded-3xl border border-white/10 shadow-lg relative overflow-hidden group hover:border-jcrea-orange/50 transition-colors" data-box3d>
                     <div className="absolute top-0 right-0 w-24 h-24 bg-jcrea-orange/10 rounded-bl-full -mr-4 -mt-4 transition-transform duration-500 group-hover:scale-[2]"></div>
                     <h4 className="text-jcrea-orange font-bold text-xl mb-1 relative z-10">Education</h4>
                     <p className="text-white font-medium text-lg relative z-10">Universitas Brawijaya</p>
                     <p className="text-gray-400 text-sm relative z-10">Bachelor's in Informatics Engineering (S1) • August 2024 – Present</p>
                 </div>
 
-                <div className="bg-gradient-to-br from-jcrea-gray/60 to-jcrea-dark p-6 rounded-3xl border border-white/10 shadow-lg relative overflow-hidden group hover:border-jcrea-orange/50 transition-colors">
+                <div className="bg-gradient-to-br from-jcrea-gray/60 to-jcrea-dark p-6 rounded-3xl border border-white/10 shadow-lg relative overflow-hidden group hover:border-jcrea-orange/50 transition-colors" data-box3d>
                     <div className="absolute top-0 right-0 w-24 h-24 bg-jcrea-orange/10 rounded-bl-full -mr-4 -mt-4 transition-transform duration-500 group-hover:scale-[2]"></div>
                     <h4 className="text-jcrea-orange font-bold text-xl mb-1 relative z-10">Research Focus</h4>
                     <p className="text-white font-medium text-lg relative z-10">NLP &amp; Sequential Recommendation</p>
                     <p className="text-gray-400 text-sm relative z-10">Research Intern, Intelligent System Laboratory</p>
                 </div>
 
-                <div className="bg-gradient-to-br from-jcrea-gray/60 to-jcrea-dark p-6 rounded-3xl border border-white/10 shadow-lg relative overflow-hidden group hover:border-jcrea-orange/50 transition-colors">
+                <div className="bg-gradient-to-br from-jcrea-gray/60 to-jcrea-dark p-6 rounded-3xl border border-white/10 shadow-lg relative overflow-hidden group hover:border-jcrea-orange/50 transition-colors" data-box3d>
                     <div className="absolute top-0 right-0 w-24 h-24 bg-jcrea-orange/10 rounded-bl-full -mr-4 -mt-4 transition-transform duration-500 group-hover:scale-[2]"></div>
                     <h4 className="text-jcrea-orange font-bold text-xl mb-1 relative z-10">Experience</h4>
                     <p className="text-white font-medium text-lg relative z-10">PT. Finnet Indonesia &amp; SAB Tour &amp; Travel</p>
@@ -306,9 +308,9 @@ function App() {
             <p className="text-gray-400">Competitions and student organization roles.</p>
         </div>
 
-        <div className="max-w-4xl mx-auto" data-aos="zoom-in" data-aos-delay="100">
+        <div className="max-w-4xl mx-auto">
             {achievements.map((item, idx) => (
-                <div key={idx} className="bg-gradient-to-r from-jcrea-gray/70 via-jcrea-gray/40 to-jcrea-dark p-8 md:p-10 rounded-3xl border border-jcrea-orange/40 shadow-2xl relative overflow-hidden group">
+                <div key={idx} className="bg-gradient-to-r from-jcrea-gray/70 via-jcrea-gray/40 to-jcrea-dark p-8 md:p-10 rounded-3xl border border-jcrea-orange/40 shadow-2xl relative overflow-hidden group" data-box3d>
                     <div className="absolute top-0 right-0 w-48 h-48 bg-jcrea-orange/15 rounded-full blur-[60px] pointer-events-none group-hover:scale-125 transition-transform duration-700"></div>
                     
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
@@ -356,7 +358,7 @@ function App() {
 
         <div className="max-w-4xl mx-auto mt-8 grid grid-cols-1 lg:grid-cols-3 gap-6">
             {activities.map((item, idx) => (
-                <div key={idx} data-aos="fade-up" data-aos-delay={(idx + 1) * 100}>
+                <div key={idx} data-box3d>
                     <EntryCard item={item} className="h-full" />
                 </div>
             ))}
@@ -379,7 +381,7 @@ function App() {
 
       {/* CONTACT ME */}
       <section id="contact" className="py-24 px-4 max-w-6xl mx-auto">
-        <div className="bg-jcrea-gray/40 backdrop-blur-sm rounded-[3rem] p-8 md:p-16 border border-white/5 shadow-2xl relative overflow-hidden" data-aos="zoom-in">
+        <div className="bg-jcrea-gray/40 backdrop-blur-sm rounded-[3rem] p-8 md:p-16 border border-white/5 shadow-2xl relative overflow-hidden" data-box3d>
             <div className="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 bg-jcrea-orange/20 rounded-full blur-[80px] pointer-events-none"></div>
             
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 relative z-10">

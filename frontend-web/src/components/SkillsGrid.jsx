@@ -10,8 +10,8 @@ const projectsFor = (skill) => {
 };
 const usage = Object.fromEntries(skillCategories.flatMap((g) => g.skills).map((s) => [s, projectsFor(s)]));
 
-// Scroll to a project card, then briefly outline it (CSS on [data-spotlight]; the card
-// carries data-aos, so it is not animated with GSAP).
+// Scroll to a project card, then briefly outline it (CSS on [data-spotlight]; the card's
+// transform belongs to the 3D box motion, so only its border and shadow change).
 const showProject = (event, id) => {
   const card = document.getElementById(id);
   if (!card) return;
@@ -32,12 +32,12 @@ export default function SkillsGrid() {
   const [selected, setSelected] = useState(null);
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-8" data-aos="fade-up" data-aos-delay="100">
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
       {skillCategories.map((group) => {
         const linkable = group.skills.some((s) => usage[s].length);
         const active = group.skills.includes(selected) ? selected : null;
         return (
-          <div key={group.category} className="bg-jcrea-gray/50 backdrop-blur-sm border border-white/10 hover:border-jcrea-orange/40 rounded-3xl p-8 transition-all duration-300 shadow-xl group hover:-translate-y-1 flex flex-col">
+          <div key={group.category} className="bg-jcrea-gray/50 backdrop-blur-sm border border-white/10 hover:border-jcrea-orange/40 rounded-3xl p-8 transition-all duration-300 shadow-xl group hover:-translate-y-1 flex flex-col" data-box3d>
             <div className="flex items-center gap-3 mb-6 pb-4 border-b border-white/10">
               <span className="w-3 h-3 rounded-full bg-jcrea-orange shadow-[0_0_10px_#FF6B00]"></span>
               <h4 className="text-xl font-bold text-white group-hover:text-jcrea-orange transition-colors">

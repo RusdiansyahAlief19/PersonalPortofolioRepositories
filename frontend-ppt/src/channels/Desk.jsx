@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { projects, skillAliases, skillCategories } from '@content';
 import { A } from '../assets';
-import { gsap, ScrollTrigger, useGSAP, reducedMotion } from '../lib/motion';
+import { gsap, ScrollTrigger, useGSAP, reducedMotion, playWhileVisible } from '../lib/motion';
 import { goToChannel } from '../lib/nav';
 import '../styles/desk.css';
 
@@ -127,9 +127,10 @@ export default function Desk() {
 
     // Sky parallax and twinkling stars.
     gsap.to(q('.desk-sky__img'), { yPercent: -18, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: true } });
+    const twinkles = [];
     q('.desk-star').forEach((s) => {
       gsap.to(s, { yPercent: -260 * Number(s.dataset.depth), ease: 'none', scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: true } });
-      gsap.to(s, { opacity: 0.35, scale: 0.8, duration: gsap.utils.random(1.2, 2.6), yoyo: true, repeat: -1, ease: 'sine.inOut', delay: gsap.utils.random(0, 2) });
+      twinkles.push(gsap.to(s, { opacity: 0.35, scale: 0.8, duration: gsap.utils.random(1.2, 2.6), yoyo: true, repeat: -1, ease: 'sine.inOut', delay: gsap.utils.random(0, 2) }));
     });
 
     // The open folder flies in, then photos drop onto it and the paper writes itself.
@@ -151,34 +152,35 @@ export default function Desk() {
         scrollTrigger: { trigger: w, start: 'top 95%', end: 'top 55%', scrub: 1 },
       });
     });
-    q('.skill-sticker').forEach((s) => gsap.to(s, { rotation: '+=12', y: -14, duration: 2.4, yoyo: true, repeat: -1, ease: 'sine.inOut' }));
+    playWhileVisible(root.current, twinkles);
+    playWhileVisible(q('#skills')[0], q('.skill-sticker').map((s) => gsap.to(s, { rotation: '+=12', y: -14, duration: 2.4, yoyo: true, repeat: -1, ease: 'sine.inOut' })));
     gsap.from(q('.desk-loaded'), { scale: 0, rotation: -10, ease: 'back.out(2)', duration: 0.6, scrollTrigger: { trigger: q('.desk-loaded')[0], start: 'top 85%' } });
   }, { scope: root });
 
   return (
     <div className="desk" ref={root}>
       <div className="desk-sky" aria-hidden="true">
-        <img className="desk-sky__img" src={A['desk/meadow']} alt="" />
+        <img decoding="async" className="desk-sky__img" src={A['desk/meadow']} alt="" />
         {STARS.map((s, i) => (
-          <img key={i} className="desk-star" data-depth={s.depth} src={A['desk/star']} alt=""
+          <img decoding="async" key={i} className="desk-star" data-depth={s.depth} src={A['desk/star']} alt=""
             style={{ left: `${s.left}%`, top: `${s.top}%`, width: s.size }} />
         ))}
-        <img className="desk-halftone" src={A['desk/halftone']} alt="" />
+        <img decoding="async" className="desk-halftone" src={A['desk/halftone']} alt="" />
       </div>
 
       <section id="about" className="channel desk-sec">
         <DeskTitle script="hello there" sub="Informatics Engineering student at Universitas Brawijaya.">About Me</DeskTitle>
         <div className="folder-wrap">
           <div className="folder">
-            <img className="folder__img" src={A['desk/folder-open']} alt="" draggable="false" />
+            <img decoding="async" className="folder__img" src={A['desk/folder-open']} alt="" draggable="false" />
             <div className="folder__left">
               {POLAROIDS.map((p) => (
                 <figure key={p.src} className="polaroid" style={{ ...p.pos, '--rot': `${p.rot}deg` }}>
-                  <img src={p.src} alt="Rusdiansyah Alief Prasetya" loading="lazy" />
+                  <img decoding="async" src={p.src} alt="Rusdiansyah Alief Prasetya" loading="lazy" />
                 </figure>
               ))}
             </div>
-            <img className="folder__clip" src={A['desk/binder-black']} alt="" draggable="false" />
+            <img decoding="async" className="folder__clip" src={A['desk/binder-black']} alt="" draggable="false" />
             <div className="folder__paper">
               <p className="folder__label">introduction.txt</p>
               <p>I'm a <strong>dynamic learner</strong> with a passion for continuous learning and exploring the latest technological developments.</p>
@@ -207,7 +209,7 @@ export default function Desk() {
           <div className="skills__wins">
             {skillCategories.map((g, i) => (
               <div key={g.category} className="skills__slot">
-                {STICKERS[i] && <img className={`skill-sticker skill-sticker--${i}`} src={A[STICKERS[i]]} alt="" />}
+                {STICKERS[i] && <img decoding="async" className={`skill-sticker skill-sticker--${i}`} src={A[STICKERS[i]]} alt="" />}
                 <Window kind={WINDOW_STYLES[i]} title={g.category} data-cat={i}>
                   <h3>{g.category}</h3>
                   <ul className="chips">

@@ -23,12 +23,12 @@ function Dialog({ a, i }) {
           <p className="aw-dlg__desc">{a.description}</p>
           {isRecon && (
             <figure className="aw-dlg__photos">
-              {RECON_PHOTOS.map((src) => <img key={src} src={src} alt="Industry visit to Telkom" loading="lazy" />)}
+              {RECON_PHOTOS.map((src) => <img decoding="async" key={src} src={src} alt="Industry visit to Telkom" loading="lazy" />)}
               <figcaption>attachments · industry visit</figcaption>
             </figure>
           )}
         </div>
-        <img className="aw-dlg__yes" src={A['tv/btn-yes']} alt="" aria-hidden="true" />
+        <img decoding="async" className="aw-dlg__yes" src={A['tv/btn-yes']} alt="" aria-hidden="true" />
       </article>
     </div>
   );
@@ -86,13 +86,13 @@ export default function Awards() {
     <section id="achievements" ref={root} className="channel aw">
       <div className="aw-panel" style={{ backgroundImage: `url(${A['tv/static-panel']})` }}>
         <canvas ref={noise} className="aw-noise" width="160" height="90" aria-hidden="true" />
-        <img className="aw-ok" src={A['tv/btn-ok']} alt="" aria-hidden="true" />
+        <img decoding="async" className="aw-ok" src={A['tv/btn-ok']} alt="" aria-hidden="true" />
         <h2 className="aw-title"><span className="aw-title__line">Awards</span><span className="aw-title__line">&amp; Orgs</span></h2>
 
         <article className="w95-win aw-bufest">
           <header className="w95-title"><span>finalist_{b.year}.exe</span><i aria-hidden="true"><b>_</b><b>□</b><b>×</b></i></header>
           <div className="aw-bufest__body">
-            <img className="aw-bufest__icon" src={A['tv/warning']} alt="" aria-hidden="true" />
+            <img decoding="async" className="aw-bufest__icon" src={A['tv/warning']} alt="" aria-hidden="true" />
             <div>
               <p className="aw-bufest__year">{b.year} · National final</p>
               <h3>{b.title}</h3>
@@ -115,12 +115,12 @@ export default function Awards() {
         <a className="aw-footer" href="https://github.com/RusdiansyahAlief19" target="_blank" rel="noreferrer">github.com/RusdiansyahAlief19</a>
       </div>
 
-      <div className="aw-sticker aw-butterfly" aria-hidden="true"><img src={A['tv/butterfly']} alt="" /></div>
-      <div className="aw-sticker aw-sticker--float aw-cherry" aria-hidden="true"><img src={A['tv/cherry']} alt="" /></div>
-      <div className="aw-sticker aw-sunflower" aria-hidden="true"><img src={A['tv/sunflower']} alt="" /></div>
-      <div className="aw-sticker aw-sticker--float aw-glasses" aria-hidden="true"><img src={A['tv/sunglasses']} alt="" /></div>
-      <div className="aw-sticker aw-sticker--float aw-clip" aria-hidden="true"><img src={A['tv/binder-red']} alt="" /></div>
-      <div className="aw-sticker aw-sticker--float aw-warn" aria-hidden="true"><img src={A['tv/warning']} alt="" /></div>
+      <div className="aw-sticker aw-butterfly" aria-hidden="true"><img decoding="async" src={A['tv/butterfly']} alt="" /></div>
+      <div className="aw-sticker aw-sticker--float aw-cherry" aria-hidden="true"><img decoding="async" src={A['tv/cherry']} alt="" /></div>
+      <div className="aw-sticker aw-sunflower" aria-hidden="true"><img decoding="async" src={A['tv/sunflower']} alt="" /></div>
+      <div className="aw-sticker aw-sticker--float aw-glasses" aria-hidden="true"><img decoding="async" src={A['tv/sunglasses']} alt="" /></div>
+      <div className="aw-sticker aw-sticker--float aw-clip" aria-hidden="true"><img decoding="async" src={A['tv/binder-red']} alt="" /></div>
+      <div className="aw-sticker aw-sticker--float aw-warn" aria-hidden="true"><img decoding="async" src={A['tv/warning']} alt="" /></div>
     </section>
   );
 }

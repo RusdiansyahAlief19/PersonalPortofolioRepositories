@@ -20,13 +20,26 @@ export function startSmoothScroll() {
   lenis = new Lenis({ autoRaf: false, lerp: 0.09 });
   lenis.on('scroll', ScrollTrigger.update);
   const tick = (t) => lenis.raf(t * 1000);
-  gsap.ticker.add(tick);
+  // Scroll first, then let GSAP render: scrolling after GSAP has written styles
+  // forces an extra style and layout pass on every frame.
+  gsap.ticker.add(tick, false, true);
   gsap.ticker.lagSmoothing(0);
   return () => {
     gsap.ticker.remove(tick);
     lenis.destroy();
     lenis = null;
   };
+}
+
+// Endless decorative loops (spinning bursts, swinging stickers) only need to run while
+// their section is on screen; offscreen they would still cost a style update every frame.
+export function playWhileVisible(trigger, anims) {
+  const list = [].concat(anims).filter(Boolean);
+  list.forEach((a) => a.pause());
+  return ScrollTrigger.create({
+    trigger, start: 'top bottom', end: 'bottom top',
+    onToggle: (s) => list.forEach((a) => (s.isActive ? a.resume() : a.pause())),
+  });
 }
 
 export function scrollToY(y, opts = {}) {

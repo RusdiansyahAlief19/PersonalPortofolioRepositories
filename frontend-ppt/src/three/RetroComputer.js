@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { warmUp } from './warmup.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
@@ -6,7 +7,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 // built from primitives so it can turn in 3D. Its screen is a canvas we type onto.
 export function mountRetroComputer(container, { screenBg = ['#3d4a45', '#1f2825'] } = {}) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -157,6 +158,7 @@ export function mountRetroComputer(container, { screenBg = ['#3d4a45', '#1f2825'
   let visible = false;
   let raf = 0;
   const clock = new THREE.Timer();
+  const drawn = { typed: -1, flash: -1, blink: -1 };
   const resize = () => {
     const w = container.clientWidth, h = container.clientHeight;
     if (!w || !h) return;
@@ -172,6 +174,9 @@ export function mountRetroComputer(container, { screenBg = ['#3d4a45', '#1f2825'
   resize();
   const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
   io.observe(container);
+  let disposed = false;
+  draw(0);
+  warmUp(renderer, scene, camera, [tex], () => disposed);
 
   const loop = () => {
     raf = requestAnimationFrame(loop);
@@ -181,7 +186,13 @@ export function mountRetroComputer(container, { screenBg = ['#3d4a45', '#1f2825'
     const t = clock.getElapsed();
     typed = Math.min(total, typed + dt * 90);
     flash = Math.max(0, flash - dt * 3.5);
-    draw(t * 1000);
+    // Redraw the screen texture only while it types or flashes, or when the cursor
+    // blinks; the picture is otherwise identical frame to frame.
+    const blink = Math.floor((t * 1000) / 450) % 2;
+    if (typed !== drawn.typed || flash !== drawn.flash || blink !== drawn.blink) {
+      draw(t * 1000);
+      drawn.typed = typed; drawn.flash = flash; drawn.blink = blink;
+    }
     pc.rotation.y += (state.turn + state.mx * 0.35 - pc.rotation.y) * 0.06;
     pc.rotation.x += (state.my * 0.12 - pc.rotation.x) * 0.06;
     pc.position.y = Math.sin(t * 1.3) * 0.06;
@@ -204,6 +215,7 @@ export function mountRetroComputer(container, { screenBg = ['#3d4a45', '#1f2825'
     },
     setTurn(v) { state.turn = v; },
     dispose() {
+      disposed = true;
       cancelAnimationFrame(raf);
       ro.disconnect(); io.disconnect();
       window.removeEventListener('pointermove', onMove);

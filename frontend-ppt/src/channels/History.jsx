@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { education, experiences } from '@content';
 import { A } from '../assets';
-import { gsap, ScrollTrigger, scrollToY, SplitText, useGSAP } from '../lib/motion';
+import { gsap, playWhileVisible, ScrollTrigger, scrollToY, SplitText, useGSAP } from '../lib/motion';
 import { goToChannel } from '../lib/nav';
 import Starburst from '../components/Starburst';
 import Marquee from '../components/Marquee';
@@ -50,16 +50,20 @@ export default function History() {
     mm.add('(min-width: 900px) and (prefers-reduced-motion: no-preference)', () => {
       const dist = () => track.current.scrollWidth - window.innerWidth;
       const slide = gsap.to(track.current, { x: () => -dist(), ease: 'none' });
+      const fill = q('.hx-ruler__fill')[0];
+      const yearEl = q('.hx-ruler__year')[0];
+      const skewTo = gsap.quickTo(q('.hx-panel__inner'), 'skewX', { duration: 0.35, ease: 'power3.out' });
       st.current = ScrollTrigger.create({
         trigger: root.current, start: 'top top', end: () => `+=${dist()}`, pin: q('.hx-pin')[0], scrub: 0.8, anticipatePin: 1,
         animation: slide, invalidateOnRefresh: true,
         snap: { snapTo: 1 / (PANELS - 1), inertia: false, duration: { min: 0.25, max: 0.7 }, delay: 0.1, ease: 'power2.inOut' },
         onUpdate: (s) => {
-          q('.hx-ruler__fill')[0].style.transform = `scaleX(${s.progress})`;
-          q('.hx-ruler__year')[0].textContent = YEARS[Math.round(s.progress * (PANELS - 1))];
-          const skew = gsap.utils.clamp(-4, 4, s.getVelocity() / -400);
-          gsap.to(q('.hx-panel__inner'), { skewX: skew, duration: 0.25, overwrite: true, onComplete: () => gsap.to(q('.hx-panel__inner'), { skewX: 0, duration: 0.5, ease: 'power3.out' }) });
+          fill.style.transform = `scaleX(${s.progress})`;
+          const year = YEARS[Math.round(s.progress * (PANELS - 1))];
+          if (yearEl.textContent !== year) yearEl.textContent = year;
+          skewTo(gsap.utils.clamp(-4, 4, s.getVelocity() / -400));
         },
+        onScrubComplete: () => skewTo(0),
       });
 
       q('.hx-panel').forEach((panel, i) => {
@@ -82,7 +86,7 @@ export default function History() {
         gsap.from(panel.querySelectorAll('.hx-pc, .hx-band, .hx-navy, .hx-photo'), { y: 60, opacity: 0, stagger: 0.08, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: panel, start: 'top 80%' } });
       });
     });
-    q('.hx-burst').forEach((b, i) => gsap.to(b, { rotate: i % 2 ? -360 : 360, duration: 26, ease: 'none', repeat: -1 }));
+    playWhileVisible(root.current, q('.hx-burst').map((b, i) => gsap.to(b, { rotate: i % 2 ? -360 : 360, duration: 26, ease: 'none', repeat: -1 })));
     return () => { mm.revert(); splits.forEach((s) => s.revert()); };
   }, { scope: root });
 
@@ -102,7 +106,7 @@ export default function History() {
             <div className="hx-panel__inner">
               <h2 className="hx-big hx-cover__title">History of</h2>
               <div className="hx-cover__box hist-box"><span className="hx-big">Experience</span></div>
-              <div className="hx-pc hx-cover__pc"><img src={A['history/pc-amstrad']} alt="" /></div>
+              <div className="hx-pc hx-cover__pc"><img decoding="async" src={A['history/pc-amstrad']} alt="" /></div>
               <div className="hx-navy hx-cover__navy">
                 <p>From school labs to research labs</p>
                 <Starburst className="hx-burst hx-burst--w" color="#fff" spikes={12} />
@@ -117,7 +121,7 @@ export default function History() {
             <div className="hx-panel__inner">
               <div className="hx-early__head hist-box"><h3 className="hx-big">The early beginnings</h3></div>
               <div className="hx-navy hx-early__navy">
-                <img className="hx-photo" src={A['history/keyboard']} alt="" />
+                <img decoding="async" className="hx-photo" src={A['history/keyboard']} alt="" />
                 <Starburst className="hx-burst hx-burst--w hx-early__b1" color="#fff" spikes={12} />
                 <div className="hx-early__copy">
                   <Meta e={SMK} />
@@ -160,7 +164,7 @@ export default function History() {
               </div>
               <div className="hx-pc hx-mech__pc">
                 <Starburst className="hx-burst hx-mech__burst" spikes={20} inner={0.5} />
-                <img src={A['history/crt-tower']} alt="" />
+                <img decoding="async" src={A['history/crt-tower']} alt="" />
               </div>
               <div className="hx-band"><Marquee items={['Brawijaya', 'BACHELOR OF INFORMATICS ENGINEERING', 'Malang', 'SOFTWARE ENGINEERING · DSA · SAD · NETWORKS']} /></div>
             </div>
@@ -177,8 +181,8 @@ export default function History() {
                   <p>{SAB.description}</p>
                   <Next go={() => goTo(5)} />
                 </div>
-                <div className="hx-pc hx-rise__pc1"><Starburst className="hx-burst" spikes={16} /><img src={A['history/pc-small']} alt="" /></div>
-                <div className="hx-pc hx-rise__pc2"><Starburst className="hx-burst" spikes={16} /><img src={A['history/pc-portable']} alt="" /></div>
+                <div className="hx-pc hx-rise__pc1"><Starburst className="hx-burst" spikes={16} /><img decoding="async" src={A['history/pc-small']} alt="" /></div>
+                <div className="hx-pc hx-rise__pc2"><Starburst className="hx-burst" spikes={16} /><img decoding="async" src={A['history/pc-portable']} alt="" /></div>
               </div>
               <div className="hx-band"><Marquee items={['SAB Tour & Travel', 'BOOKING PORTAL · TOUR CATALOG · FINANCE RECORDS', 'Cloud', 'SERVERS · DEPLOYMENTS · DOMAINS']} /></div>
             </div>
@@ -188,9 +192,9 @@ export default function History() {
           <article className="hx-panel hx-net">
             <div className="hx-panel__inner">
               <div className="hx-net__photos">
-                <img className="hx-photo" src={A['history/laptop-typing']} alt="" />
-                <img className="hx-photo" src={A['history/laptop-hands']} alt="" />
-                <img className="hx-photo" src={A['history/keyboard']} alt="" />
+                <img decoding="async" className="hx-photo" src={A['history/laptop-typing']} alt="" />
+                <img decoding="async" className="hx-photo" src={A['history/laptop-hands']} alt="" />
+                <img decoding="async" className="hx-photo" src={A['history/keyboard']} alt="" />
               </div>
               <div className="hx-band"><Marquee items={['Teaching', 'SDLC · ERD · FIGMA PROTOTYPES', 'Mentoring', 'SYSTEMS ANALYSIS AND DESIGN']} /></div>
               <div className="hx-navy hx-net__navy">
@@ -207,7 +211,7 @@ export default function History() {
           <article className="hx-panel hx-modern">
             <div className="hx-panel__inner">
               <div className="hx-modern__top">
-                <img className="hx-photo" src={A['history/server-room']} alt="" />
+                <img decoding="async" className="hx-photo" src={A['history/server-room']} alt="" />
                 <div className="hx-navy hx-modern__navy">
                   <p className="hx-modern__lead">Research Intern</p>
                   <p className="hx-modern__sub">NLP &amp; Sequential Recommendation</p>
@@ -235,7 +239,7 @@ export default function History() {
                 <p>Open to internship opportunities in AI / Machine Learning, discussions on sequential recommendation &amp; RAG research, and collaboration on system development.</p>
                 <Next go={() => goTo(8)} last />
               </div>
-              <div className="hx-pc hx-future__pc"><Starburst className="hx-burst hx-future__burst" spikes={20} inner={0.5} /><img src={A['history/crt-cd']} alt="" /></div>
+              <div className="hx-pc hx-future__pc"><Starburst className="hx-burst hx-future__burst" spikes={20} inner={0.5} /><img decoding="async" src={A['history/crt-cd']} alt="" /></div>
               <h3 className="hx-big hx-future__title">The future of computing</h3>
             </div>
           </article>

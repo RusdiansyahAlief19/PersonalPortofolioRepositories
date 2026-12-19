@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { A } from '../assets';
-import { gsap, ScrollTrigger, SplitText, useGSAP, reducedMotion } from '../lib/motion';
+import { gsap, ScrollTrigger, SplitText, useGSAP, reducedMotion, playWhileVisible } from '../lib/motion';
 import { runNoise } from '../lib/noise';
 import { goToChannel } from '../lib/nav';
 import '../styles/tv.css';
@@ -35,12 +35,15 @@ export default function Hero() {
       .from(remote, { x: 320, y: 220, rotate: 25, duration: 1.2, ease: 'back.out(1.4)' }, '<0.2');
 
     // The phone swings on its cord; the note and cursor never sit still.
-    gsap.to(q('.sticker--phone'), { rotate: 5, duration: 1.9, ease: 'sine.inOut', yoyo: true, repeat: -1, transformOrigin: '50% 0%' });
-    gsap.to(q('.sticker--note'), { rotate: '+=6', y: 8, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
-    gsap.timeline({ repeat: -1, repeatDelay: 0.6 })
+    const loops = [
+      gsap.to(q('.sticker--phone'), { rotate: 5, duration: 1.9, ease: 'sine.inOut', yoyo: true, repeat: -1, transformOrigin: '50% 0%' }),
+      gsap.to(q('.sticker--note'), { rotate: '+=6', y: 8, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1 }),
+    ];
+    loops.push(gsap.timeline({ repeat: -1, repeatDelay: 0.6 })
       .to(q('.sticker--cursor'), { x: -70, y: 40, duration: 1.1, ease: 'power2.inOut' })
       .to(q('.sticker--cursor'), { scale: 0.85, duration: 0.08, yoyo: true, repeat: 1 })
-      .to(q('.sticker--cursor'), { x: 0, y: 0, duration: 1.2, ease: 'power2.inOut', delay: 0.4 });
+      .to(q('.sticker--cursor'), { x: 0, y: 0, duration: 1.2, ease: 'power2.inOut', delay: 0.4 }));
+    playWhileVisible(root.current, loops);
 
     // Scroll: dive into the screen. The pin exists from the start; the timeline joins later.
     const pin = ScrollTrigger.create({
@@ -91,8 +94,8 @@ export default function Hero() {
       <div className="hero__pin">
         <div className="hero__stage">
           <div className="hero__tv">
-            <img className="hero__tv-img" src={A['tv/tv-static']} alt="" draggable="false" />
-            <img className="hero__photo" src="/assets/images/profil tengah.jpeg" alt="Portrait of Rusdiansyah Alief Prasetya" />
+            <img decoding="async" className="hero__tv-img" src={A['tv/tv-static']} alt="" draggable="false" />
+            <img decoding="async" className="hero__photo" src="/assets/images/profil tengah.jpeg" alt="Portrait of Rusdiansyah Alief Prasetya" />
             <canvas className="hero__noise" aria-hidden="true" />
             <div className="hero__scan" aria-hidden="true" />
           </div>
@@ -117,9 +120,9 @@ export default function Hero() {
           </div>
 
           <button type="button" className="sticker sticker--phone" onClick={() => goToChannel('contact')} aria-label="Get in touch">
-            <img src={A['tv/telephone']} alt="" draggable="false" />
+            <img decoding="async" src={A['tv/telephone']} alt="" draggable="false" />
           </button>
-          <img className="sticker sticker--note" src={A['tv/exclaim-note']} alt="" draggable="false" />
+          <img decoding="async" className="sticker sticker--note" src={A['tv/exclaim-note']} alt="" draggable="false" />
           <svg className="sticker sticker--cursor" viewBox="0 0 213 363" aria-hidden="true"><image href={A['tv/cursor']} width="213" height="363" /></svg>
         </div>
         <div className="hero__flash" aria-hidden="true" />

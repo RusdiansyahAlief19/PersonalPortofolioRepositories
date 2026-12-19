@@ -10,6 +10,7 @@ import Projects from './channels/Projects';
 import Awards from './channels/Awards';
 import History from './channels/History';
 import Contact from './channels/Contact';
+import './styles/perf.css';
 
 export default function App() {
   useEffect(() => startSmoothScroll(), []);

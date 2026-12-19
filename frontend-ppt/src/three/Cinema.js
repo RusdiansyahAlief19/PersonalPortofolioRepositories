@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js';
+import { warmUp } from './warmup.js';
 
 // A small 3D movie theatre (the "Cinema" template in 3D): rows of red velvet seats,
 // curtains, a projector beam full of dust, and a screen that plays each project.
@@ -98,7 +99,7 @@ void main() {
 export async function mountCinema(container, projects) {
   RectAreaLightUniformsLib.init();
   const renderer = new THREE.WebGLRenderer({ antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -279,6 +280,8 @@ export async function mountCinema(container, projects) {
   resize();
   const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
   io.observe(container);
+  let disposed = false;
+  warmUp(renderer, scene, camera, frames.map((f) => f.tex), () => disposed);
 
   const loop = () => {
     raf = requestAnimationFrame(loop);
@@ -325,6 +328,7 @@ export async function mountCinema(container, projects) {
       cam.x = Math.sin(p * Math.PI * 2) * 1.2;
     },
     dispose() {
+      disposed = true;
       cancelAnimationFrame(raf);
       ro.disconnect(); io.disconnect();
       frames.forEach((f) => f.tex.dispose());

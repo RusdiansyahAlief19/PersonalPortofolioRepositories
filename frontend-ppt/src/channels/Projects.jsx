@@ -76,6 +76,7 @@ function Theatre() {
       .fromTo(q('.cin-curtain__sub'), { opacity: 1, yPercent: 0 }, { opacity: 0, yPercent: -200, duration: 0.3, immediateRender: false }, 0)
       .fromTo(q('.cin-info, .cin-reel, .cin-count'), { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3 }, 0.7);
 
+    const bar = q('.cin-reel__bar')[0];
     st.current = ScrollTrigger.create({
       trigger: root.current, start: 'top top', end: `+=${total * 100}%`, pin: q('.cin-pin')[0], anticipatePin: 1, scrub: true,
       snap: { snapTo: [0, ...projects.map((_, i) => c + ((i + 0.5) / N) * (1 - c))], inertia: false, duration: { min: 0.2, max: 0.6 }, delay: 0.08, ease: 'power2.inOut' },
@@ -84,7 +85,7 @@ function Theatre() {
         const k = Math.max(0, (s.progress - c) / (1 - c));
         api.current?.setProgress(k);
         const i = Math.min(N - 1, Math.floor(k * N));
-        q('.cin-reel__bar')[0].style.transform = `scaleX(${k})`;
+        bar.style.transform = `scaleX(${k})`;
         if (i !== idxRef.current) {
           idxRef.current = i;
           setIdx(i);
@@ -129,7 +130,7 @@ function Theatre() {
           <div className="cin-reel__track">
             {projects.map((x, i) => (
               <button key={x.id} type="button" className={`cin-reel__frame${i === idx ? ' is-on' : ''}`} onClick={() => jump(i)} aria-label={`${i + 1}. ${x.short || x.title}`} aria-current={i === idx}>
-                {x.image_path ? <img src={x.image_path} alt="" loading="lazy" /> : <span>{x.short}</span>}
+                {x.image_path ? <img decoding="async" src={x.image_path} alt="" loading="lazy" /> : <span>{x.short}</span>}
               </button>
             ))}
           </div>
@@ -153,7 +154,7 @@ function TicketList() {
           <article key={p.id} id={p.id} className="ticket">
             <div className="ticket__img">
               {p.image_path
-                ? <img src={p.image_path} alt={p.title} loading="lazy" className={p.image_fit === 'contain' ? 'is-contain' : ''} />
+                ? <img decoding="async" src={p.image_path} alt={p.title} loading="lazy" className={p.image_fit === 'contain' ? 'is-contain' : ''} />
                 : <div className="ticket__card"><b>{p.short}</b><span>{p.highlight}</span></div>}
             </div>
             <div className="ticket__body">

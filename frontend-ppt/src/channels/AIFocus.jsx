@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { aiFocus } from '@content';
 import { A } from '../assets';
-import { gsap, SplitText, useGSAP, reducedMotion } from '../lib/motion';
+import { gsap, playWhileVisible, SplitText, useGSAP, reducedMotion } from '../lib/motion';
 import { goToChannel } from '../lib/nav';
 import Starburst from '../components/Starburst';
 import Marquee from '../components/Marquee';
@@ -70,7 +70,7 @@ export default function AIFocus() {
       tl.from(band, { rotationX: -80, y: 140, opacity: 0, transformOrigin: '50% 0%', ease: 'power3.out' }, 0)
         .from(pc, { y: 260, rotation: [-16, 12, -9][i], scale: 0.55, ease: 'back.out(1.3)' }, 0.05)
         .from(col.querySelector('.ai__burst'), { scale: 0, rotate: -180, ease: 'power2.out' }, 0.2);
-      gsap.to(col.querySelector('.ai__burst'), { rotate: '+=360', duration: 22, ease: 'none', repeat: -1 });
+      playWhileVisible(col, gsap.to(col.querySelector('.ai__burst'), { rotate: '+=360', duration: 22, ease: 'none', repeat: -1 }));
       // Each little screen plays its line-by-line boot when it comes into view.
       const lines = col.querySelectorAll('.crt-text span, .crt-hand line, .crt-hand circle');
       gsap.timeline({ repeat: -1, repeatDelay: 1.6, scrollTrigger: { trigger: col, start: 'top 70%', toggleActions: 'play pause resume pause' } })
@@ -99,7 +99,7 @@ export default function AIFocus() {
             <article key={item.title} className="ai__col">
               <div className="ai__pc">
                 <Starburst className="ai__burst" spikes={18} inner={0.55} />
-                <img src={pc.src} alt="" draggable="false" />
+                <img decoding="async" src={pc.src} alt="" draggable="false" />
                 <div className="ai__screen" style={{ left: `${pc.screen.left}%`, top: `${pc.screen.top}%`, width: `${pc.screen.width}%`, height: `${pc.screen.height}%` }}>
                   <Screen />
                 </div>

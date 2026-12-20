@@ -17,7 +17,8 @@
 
 /* ---------- About: open folder ---------- */
 .folder-wrap { perspective: 1600px; display: flex; justify-content: center; }
-.folder { position: relative; width: min(1120px, 90vw); aspect-ratio: 2276 / 1516; transform-style: preserve-3d; filter: drop-shadow(0 30px 40px rgba(20,40,30,.35)); }
+/* The folder also fits the screen's height, so it can be held in full view while it opens. */
+.folder { position: relative; width: min(1120px, 90vw, calc((100svh - 110px) * 2276 / 1516)); aspect-ratio: 2276 / 1516; transform-style: preserve-3d; filter: drop-shadow(0 30px 40px rgba(20,40,30,.35)); }
 .folder__img { width: 100%; height: 100%; }
 .folder__left { position: absolute; left: 3%; top: 4%; width: 43%; height: 90%; }
 .polaroid { position: absolute; width: 46%; margin: 0; background: #fbfbf7; padding: 4% 4% 13%; transform: rotate(var(--rot)); box-shadow: 0 10px 22px rgba(0,0,0,.25); }
@@ -26,7 +27,7 @@
 .polaroid:hover img { transform: scale(1.08) rotate(calc(var(--rot) * -1)); }
 .polaroid img { width: 100%; aspect-ratio: 1; object-fit: cover; }
 .folder__clip { position: absolute; left: 49%; top: -7%; width: 9%; transform: rotate(-12deg); }
-.folder__paper { position: absolute; left: 54%; top: 9%; width: 38%; height: 82%; font-size: clamp(13px, 1.45vw, 20px); line-height: 1.65; color: #2a3138; overflow: hidden; }
+.folder__paper { position: absolute; left: 54%; top: 9%; width: 38%; height: 82%; font-size: max(12px, min(20px, 1.607vw, calc((100svh - 110px) * .02682))); line-height: 1.65; color: #2a3138; overflow: hidden; }
 .folder__paper p { margin: 0 0 1em; }
 .folder__paper strong { background: linear-gradient(transparent 55%, rgba(185,245,216,.95) 55%); }
 .folder__label { font-family: var(--f-pixel); font-size: 1.25em; color: #6b7b86; letter-spacing: .04em; }

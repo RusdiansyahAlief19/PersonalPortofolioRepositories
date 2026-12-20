@@ -15,28 +15,29 @@
 .hero__scan::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent, rgba(255,255,255,.12) 50%, transparent); height: 18%; animation: roll 5s linear infinite; }
 @keyframes roll { from { transform: translateY(-120%); } to { transform: translateY(620%); } }
 
+/* Type is sized from the TV's width (stage = min(72vw, 112vh)), so on wide, short
+   screens the name no longer outgrows the TV and covers the caption. */
 .hero__kicker {
-  position: absolute; left: 25%; top: 3.5%; margin: 0; font-size: clamp(11px, 1.15vw, 18px); font-weight: 500; white-space: nowrap;
+  position: absolute; left: 0; right: 0; top: 3.5%; margin: 0; text-align: center; font-size: clamp(10px, min(1.183vw, 1.84vh), 18px); font-weight: 500; white-space: nowrap;
   letter-spacing: .18em; text-transform: uppercase; color: #fff; text-shadow: 0 2px 14px rgba(0,0,0,.6); transform: translateZ(40px);
 }
 .hero__name {
-  position: absolute; left: 13%; top: 10%; margin: 0; font-weight: 600; color: #fff;
-  font-size: clamp(64px, 11vw, 196px); line-height: .79; letter-spacing: -.075em;
+  position: absolute; left: 0; right: 0; top: 10%; margin: 0; text-align: center; font-weight: 600; color: #fff;
+  font-size: clamp(48px, min(11.31vw, 17.6vh), 196px); line-height: .79; letter-spacing: -.075em;
   text-shadow: 0 8px 40px rgba(0,0,0,.35); transform: translateZ(70px); pointer-events: none;
 }
 .hero__name span { display: block; white-space: nowrap; }
-.hero__name span:nth-child(2) { margin-left: 1.15em; }
-.hero__name span:nth-child(3) { margin-left: .35em; }
 .hero__char { display: inline-block; will-change: transform; }
 
 .hero__cc {
   position: absolute; left: 50%; bottom: 17%; width: min(78%, 760px); transform: translateX(-50%) translateZ(50px);
   margin: 0; padding: 10px 16px; background: rgba(0,0,0,.82); color: #fff; text-align: center;
-  font-size: clamp(14px, 1.35vw, 21px); line-height: 1.45; font-weight: 500;
+  font-size: clamp(12px, min(1.389vw, 2.16vh), 21px); line-height: 1.45; font-weight: 500;
 }
 .hero__cc span { font-family: var(--f-pixel); color: #ffe45e; margin-right: 6px; }
 .hero__cc mark { background: var(--tv-pink); color: #111; padding: 0 .25em; }
-.hero__cta { position: absolute; left: 4%; bottom: 2%; display: flex; flex-wrap: wrap; gap: 14px; transform: translateZ(60px); }
+.hero__cta { position: absolute; left: 0; right: 0; bottom: 2%; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; transform: translateZ(60px); }
+.hero__cta .w95-btn { font-size: clamp(15px, min(1.571vw, 2.445vh), 22px); }
 .hero__win { width: 16px; height: 16px; background: conic-gradient(#e3262b 0 25%, #3ba64a 0 50%, #ffcf2e 0 75%, #1c6fe0 0); display: inline-block; }
 
 .sticker { position: absolute; z-index: 5; user-select: none; }
@@ -52,11 +53,12 @@ button.sticker { background: none; border: 0; padding: 0; }
 .hero__scroll { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); margin: 0; font-family: var(--f-pixel); font-size: 20px; letter-spacing: .12em; color: rgba(255,255,255,.75); animation: osdblink 1.6s steps(2) infinite; }
 
 @media (max-width: 800px) {
-  .hero__pin { place-items: start center; padding-top: 21vh; }
+  /* Short phones: lift the TV so the buttons stay clear of the scroll hint. */
+  .hero__pin { place-items: start center; padding-top: max(64px, min(21vh, calc(100svh - 136.8vw - 50px))); }
   .hero__stage { width: 100vw; }
-  .hero__name { font-size: 15vw; left: 9%; top: 15%; }
-  .hero__kicker { left: 11%; top: 6%; font-size: 9px; letter-spacing: .1em; }
-  .hero__cc { bottom: -36%; width: 88vw; font-size: 14px; }
+  .hero__name { font-size: 15vw; top: 15%; }
+  .hero__kicker { top: 6%; font-size: 9px; letter-spacing: .1em; }
+  .hero__cc { bottom: -36%; width: 88vw; font-size: clamp(12px, 3.6vw, 14px); }
   .hero__cta { left: 50%; bottom: -80%; transform: translateX(-50%); width: 80vw; flex-direction: column; gap: 10px; }
   .hero__cta .w95-btn { font-size: 19px; width: 100%; }
   .sticker--phone { left: auto; right: 9%; top: -40%; width: 9%; }

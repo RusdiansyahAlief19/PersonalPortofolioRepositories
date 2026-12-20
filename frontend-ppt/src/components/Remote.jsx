@@ -41,8 +41,10 @@ export default function Remote() {
     <>
       <button ref={btnRef} id="remote" className="remote" aria-expanded={open} aria-controls="epg"
         aria-label="Open the channel guide (site menu)" onClick={() => setOpen((v) => !v)}>
-        <img decoding="async" src={A['tv/remote-hand']} alt="" draggable="false" />
-        <span className="remote__hint">MENU ▸ 1–8</span>
+        <span className="remote__body">
+          <img decoding="async" src={A['tv/remote-hand']} alt="" draggable="false" />
+          <span className="remote__hint">MENU ▸ 1–8</span>
+        </span>
       </button>
       {open && (
         <div ref={panelRef} id="epg" className="epg w95-win" role="dialog" aria-label="Channel guide">

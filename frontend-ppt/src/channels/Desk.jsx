@@ -40,7 +40,7 @@ const POLAROIDS = [
 const ABOUT_CARDS = [
   { h: 'Education', b: 'Universitas Brawijaya', s: "Bachelor's in Informatics Engineering (S1) • August 2024 – Present" },
   { h: 'Research Focus', b: 'NLP & Sequential Recommendation', s: 'Research Intern, Intelligent System Laboratory' },
-  { h: 'Experience', b: 'PT. Finnet Indonesia & SAB Tour & Travel', s: 'Teaching Assistant, Systems Analysis and Design (APS)' },
+  { h: 'Experience', b: 'PT. Finnet Indonesia & SAB Tour & Travel', s: 'Software Engineer Intern · Full-Stack Developer' },
 ];
 
 const WINDOW_STYLES = ['xp', 'chrome', 'mac', 'xp', 'chrome'];
@@ -134,11 +134,27 @@ export default function Desk() {
     });
 
     // The open folder flies in, then photos drop onto it and the paper writes itself.
-    const tl = gsap.timeline({ scrollTrigger: { trigger: q('.folder')[0], start: 'top 85%', end: 'top 20%', scrub: 1 } });
-    tl.from(q('.folder'), { rotationX: 62, rotationZ: -14, y: 260, scale: 0.75, transformOrigin: '50% 100%', ease: 'power3.out' })
-      .from(q('.polaroid'), { y: -420, x: () => gsap.utils.random(-200, 200), rotation: () => gsap.utils.random(-50, 50), opacity: 0, stagger: 0.12, ease: 'back.out(1.2)' }, 0.25)
-      .from(q('.folder__clip'), { y: -200, rotation: 40, opacity: 0, ease: 'back.out(2)' }, 0.5)
-      .from(q('.folder__paper > *'), { y: 30, opacity: 0, stagger: 0.08 }, 0.35);
+    const mm = gsap.matchMedia();
+    const dropIn = (tl, at) => tl
+      .from(q('.polaroid'), { y: -420, x: () => gsap.utils.random(-200, 200), rotation: () => gsap.utils.random(-50, 50), opacity: 0, stagger: 0.12, ease: 'back.out(1.2)' }, at)
+      .from(q('.folder__clip'), { y: -200, rotation: 40, opacity: 0, ease: 'back.out(2)' }, at + 0.25)
+      .from(q('.folder__paper > *'), { y: 30, opacity: 0, stagger: 0.08 }, at + 0.1);
+    // Desktop: the folder lands in the middle of the screen and stays there until every
+    // photo has dropped and the text is written, then the page moves on.
+    mm.add('(min-width: 901px) and (min-height: 560px)', () => {
+      const wrap = q('.folder-wrap')[0];
+      gsap.from(q('.folder'), {
+        rotationX: 62, rotationZ: -14, y: 260, scale: 0.75, transformOrigin: '50% 100%', ease: 'power3.out',
+        scrollTrigger: { trigger: wrap, start: 'top 95%', end: 'center center', scrub: 1 },
+      });
+      const tl = gsap.timeline({ scrollTrigger: { trigger: wrap, start: 'center center', end: '+=110%', pin: true, scrub: 1, anticipatePin: 1 } });
+      dropIn(tl, 0).to({}, { duration: 0.35 });
+    });
+    mm.add('(max-width: 900px), (max-height: 559px)', () => {
+      const tl = gsap.timeline({ scrollTrigger: { trigger: q('.folder')[0], start: 'top 85%', end: 'top 20%', scrub: 1 } });
+      tl.from(q('.folder'), { rotationX: 62, rotationZ: -14, y: 260, scale: 0.75, transformOrigin: '50% 100%', ease: 'power3.out' });
+      dropIn(tl, 0.25);
+    });
 
     gsap.from(q('.tabcard'), {
       y: 220, rotationX: -70, rotation: (i) => [-9, 4, -5][i], opacity: 0, transformOrigin: '50% 100%', stagger: 0.15, ease: 'back.out(1.3)',
@@ -176,7 +192,7 @@ export default function Desk() {
             <div className="folder__left">
               {POLAROIDS.map((p) => (
                 <figure key={p.src} className="polaroid" style={{ ...p.pos, '--rot': `${p.rot}deg` }}>
-                  <img decoding="async" src={p.src} alt="Rusdiansyah Alief Prasetya" loading="lazy" />
+                  <img decoding="async" src={p.src} alt="Rusdiansyah Alief Prasetya" />
                 </figure>
               ))}
             </div>

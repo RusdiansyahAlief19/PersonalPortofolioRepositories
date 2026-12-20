@@ -1,5 +1,7 @@
 /* ============ CH 08 · Get In Touch + Thank you ============ */
 .ct { background: var(--cin-bg); color: #f3e7dc; font-family: var(--f-cin-body); }
+/* Links and the phone slide in from the right; clip them so they never widen the page on phones. */
+.ct-main, .ct-desk { overflow-x: clip; }
 .ct-main { display: grid; grid-template-columns: 1.15fr .6fr 1fr; gap: 3vw; align-items: center; padding: 14vh 5vw 8vh; min-height: 100vh; }
 .ct-title { margin: 0; font-family: var(--f-cin); font-weight: 400; color: var(--cin-red); font-size: clamp(90px, 11vw, 200px); line-height: .92; letter-spacing: -.02em; }
 .ct-title span { display: block; overflow: hidden; padding-bottom: .08em; }

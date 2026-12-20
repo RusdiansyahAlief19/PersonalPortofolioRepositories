@@ -10,7 +10,7 @@ import '../styles/tv.css';
 export default function Hero() {
   const root = useRef(null);
 
-  useGSAP(() => {
+  useGSAP((context, contextSafe) => {
     const q = gsap.utils.selector(root);
     const noise = q('.hero__noise')[0];
     noise.width = 220; noise.height = 168;
@@ -26,7 +26,7 @@ export default function Hero() {
     // The scroll dive animates the same elements, so it is only built once the intro has
     // finished (its start values then come from the finished picture).
     let dive = null;
-    const intro = gsap.timeline({ defaults: { ease: 'expo.out' }, onComplete: () => buildDive() });
+    const intro = gsap.timeline({ defaults: { ease: 'expo.out' }, onComplete: () => { buildDive(); startLoops(); } });
     intro
       .from(q('.hero__tv'), { scaleY: 0.012, scaleX: 1.15, filter: 'brightness(4)', duration: 1.1 })
       .from(split.chars, { yPercent: 120, rotate: () => gsap.utils.random(-25, 25), opacity: 0, duration: 1, stagger: 0.025 }, '-=0.55')
@@ -34,16 +34,23 @@ export default function Hero() {
       .from(q('.sticker'), { y: -260, rotate: () => gsap.utils.random(-60, 60), opacity: 0, duration: 1.3, ease: 'elastic.out(1, 0.55)', stagger: 0.12 }, '-=0.9')
       .from(remote, { x: 320, y: 220, rotate: 25, duration: 1.2, ease: 'back.out(1.4)' }, '<0.2');
 
-    // The phone swings on its cord; the note and cursor never sit still.
-    const loops = [
-      gsap.to(q('.sticker--phone'), { rotate: 5, duration: 1.9, ease: 'sine.inOut', yoyo: true, repeat: -1, transformOrigin: '50% 0%' }),
-      gsap.to(q('.sticker--note'), { rotate: '+=6', y: 8, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1 }),
-    ];
-    loops.push(gsap.timeline({ repeat: -1, repeatDelay: 0.6 })
-      .to(q('.sticker--cursor'), { x: -70, y: 40, duration: 1.1, ease: 'power2.inOut' })
-      .to(q('.sticker--cursor'), { scale: 0.85, duration: 0.08, yoyo: true, repeat: 1 })
-      .to(q('.sticker--cursor'), { x: 0, y: 0, duration: 1.2, ease: 'power2.inOut', delay: 0.4 }));
-    playWhileVisible(root.current, loops);
+    // The phone swings on its cord; the note and cursor never sit still. They start once
+    // the stickers have landed, so they move around their resting place instead of
+    // swinging between the off-screen start of the entrance and the rest position.
+    let loopsStarted = false;
+    const startLoops = contextSafe(() => {
+      if (loopsStarted) return;
+      loopsStarted = true;
+      const loops = [
+        gsap.to(q('.sticker--phone'), { rotate: 5, duration: 1.9, ease: 'sine.inOut', yoyo: true, repeat: -1, transformOrigin: '50% 0%' }),
+        gsap.to(q('.sticker--note'), { rotate: '+=6', y: 8, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1 }),
+      ];
+      loops.push(gsap.timeline({ repeat: -1, repeatDelay: 0.6 })
+        .to(q('.sticker--cursor'), { x: -70, y: 40, duration: 1.1, ease: 'power2.inOut' })
+        .to(q('.sticker--cursor'), { scale: 0.85, duration: 0.08, yoyo: true, repeat: 1 })
+        .to(q('.sticker--cursor'), { x: 0, y: 0, duration: 1.2, ease: 'power2.inOut', delay: 0.4 }));
+      playWhileVisible(root.current, loops);
+    });
 
     // Scroll: dive into the screen. The pin exists from the start; the timeline joins later.
     const pin = ScrollTrigger.create({
@@ -71,9 +78,13 @@ export default function Hero() {
         .to(q('.hero__flash'), { opacity: 1, duration: 0.12 }, 0.88);
       dive.progress(pin.progress);
     }
-    gsap.fromTo(remote, { scale: 1.75 }, {
-      scale: 1, ease: 'none',
-      scrollTrigger: { trigger: root.current, start: 'top top', end: '+=70%', scrub: true },
+    // The remote starts big and settles into the corner as you scroll. Phones skip the
+    // zoom: there a big remote would cover the caption and buttons.
+    gsap.matchMedia().add('(min-width: 801px)', () => {
+      gsap.fromTo(remote.querySelector('.remote__body'), { scale: 1.75 }, {
+        scale: 1, ease: 'none',
+        scrollTrigger: { trigger: root.current, start: 'top top', end: '+=70%', scrub: true },
+      });
     });
 
     // Mouse: the collage tilts in 3D, stickers float at different depths.
@@ -100,7 +111,7 @@ export default function Hero() {
             <div className="hero__scan" aria-hidden="true" />
           </div>
 
-          <p className="hero__kicker">Informatics Engineering · Universitas Brawijaya</p>
+          <p className="hero__kicker">AI / ML &amp; Data Engineer · Software Engineer</p>
           <h1 className="hero__name">
             <span>Rusdiansyah</span>
             <span>Alief</span>
@@ -108,7 +119,7 @@ export default function Hero() {
           </h1>
 
           <p className="hero__cc">
-            <span>[CC]</span> I build <mark>RAG systems</mark> and research sequential recommendation at the Intelligent System Laboratory.
+            <span>[CC]</span> I build <mark>AI systems</mark> end to end, from data pipelines and RAG to fine-tuned LLMs, and ship them as production software.
           </p>
           <div className="hero__cta">
             <button type="button" className="w95-btn" onClick={() => goToChannel('projects')}>
